@@ -777,6 +777,7 @@ function renderNav(){
    :isIns()?[['#instructor','D','lt','Instructor dashboard'],(st.user.school==='Creative Academy'?['#school','C','dk','Creative Academy']:['#instructor',esc(st.user.school[0]),'dk',esc(st.user.school)]),['#pricing','P','lt','Arif School Pro']]
    :[['#admin','S','dk','Admin dashboard']];
   $('#nav').innerHTML=L.map(([h,i,c,t])=>`<a href="${h}"><i class="mi ${c}">${i}</i>${t}</a>`).join('');
+  $('#swBtn').style.display=st.user?'':'none';if(!st.user)$('#nav').hidden=true;
 }
 const homeHref=()=>isIns()?'#instructor':isAdm()?'#admin':'#home';
 function renderFoot(){
@@ -1587,7 +1588,7 @@ function route(){
   if(v==='join'&&st.user){location.hash=isIns()?'instructor':isAdm()?'admin':'student';return}
   $$('[data-view]').forEach(s=>s.classList.toggle('show',s.dataset.view===v));
   $$('#views a,#nav a').forEach(a=>{const t=a.getAttribute('href').slice(1);a.classList.toggle('on',t===h||(v==='course'&&t.startsWith('course')&&a.closest('#views')))});
-  const inS=v==='school';$('#hdrName').textContent=inS?SCH.name:isAdm()?'Arif School Admin':'Arif School';$('#hdrIcon').textContent=inS?'C':'A';$('#hdrIcon').style.background=inS?'#0a0a0a':'';$('#hdrLogo').href=inS?'#school':homeHref();$('#hsearch').style.display=isIns()||isAdm()?'none':'';
+  const inS=v==='school'&&!!st.user;$('#hdrName').textContent=inS?SCH.name:isAdm()?'Arif School Admin':'Arif School';$('#hdrIcon').textContent=inS?'C':'A';$('#hdrIcon').style.background=inS?'#0a0a0a':'';$('#hdrLogo').href=inS?'#school':homeHref();$('#hsearch').style.display=isIns()||isAdm()?'none':'';
   $('#nav').hidden=true;hs();
   if(v==='course')renderCourse(id);if(v==='pricing')renderPricing();if(v==='learn')renderLearn(id,sec);if(v==='school')renderSchool();if(v==='admin')renderAdmin(sec);if(v==='student')renderStudent(sec);if(v==='instructor'){const ed=/^(new|edit-|editc-)/.test(sec);$('#insOv').hidden=!!sec;$('#insSec').hidden=!sec;$('[data-view="instructor"] .wrap').classList.toggle('bmode',ed);if(sec)renderInsSec(sec);else renderInstr()}
   $$('[data-view].show .side a').forEach((a,i,all)=>{const hh=/^instructor-(new|edit|products)/.test(h)?'instructor-courses':/^instructor-community-/.test(h)?'instructor-community':h;const m=all.find(x=>x.getAttribute('href')==='#'+hh&&!x.dataset.scroll)||all[0];a.classList.toggle('on',a===m)});{const sd=$('[data-view].show .side'),ao=sd&&sd.querySelector('a.on');if(ao&&getComputedStyle(sd).display==='flex')sd.scrollLeft=Math.max(0,ao.offsetLeft-sd.offsetLeft-16)}
