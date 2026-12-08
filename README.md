@@ -2,8 +2,9 @@
 
 E-learning marketplace for courses and digital products, in English, Amharic and Afaan Oromoo.
 
-This branch (`stack`) moves the prototype to the production stack. Every screen and feature works the same as the
-prototype on `main`. `prototype.html` is the original single file, kept for reference.
+This repository moves the Arif School prototype to the production stack. Every screen and feature works the same as the
+original single-file prototype, which stays in the
+[Arifschool](https://github.com/natiteferi0911-lab/Arifschool) repository for reference.
 
 ## Stack
 
@@ -46,6 +47,7 @@ packages/domain   shared schemas, seed data and business rules (strict TypeScrip
   src/Api.ts        HTTP API contract shared by server and web
 apps/server       Effect HTTP server: catalog, commerce, identity, admin, health
 apps/web          the web app
+  src/shell.ts      the page layout the screens fill in
   src/legacy/app.ts the prototype's screens in TypeScript, reading data and rules from @arif/domain
 e2e               Playwright tests
 ```

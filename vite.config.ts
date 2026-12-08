@@ -4,7 +4,7 @@ import { defineConfig } from "vite-plus"
 export default defineConfig({
   defaultPackage: "./apps/web",
   lint: {
-    ignorePatterns: ["**/dist/**", "prototype.html", "apps/web/src/legacy/**"],
+    ignorePatterns: ["**/dist/**", "apps/web/src/legacy/**"],
     plugins: ["typescript", "unicorn", "oxc"],
     rules: {
       "no-console": ["error", { allow: ["warn", "error"] }],
@@ -32,7 +32,7 @@ export default defineConfig({
     ],
   },
   fmt: {
-    ignorePatterns: ["prototype.html", "apps/web/src/legacy/**", "apps/web/index.html", "apps/web/src/styles.css"],
+    ignorePatterns: ["apps/web/src/legacy/**", "apps/web/index.html", "apps/web/src/styles.css"],
     semi: false,
     printWidth: 120,
   },
