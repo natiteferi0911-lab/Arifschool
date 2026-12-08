@@ -368,6 +368,12 @@ footer.mini a,footer.mini span{font-size:14px;opacity:1;padding:2px 0}
 .earn{display:grid;gap:6px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--g) 10%,transparent);border:1px solid color-mix(in srgb,var(--g) 35%,transparent)}
 .sbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .pcbox summary{cursor:pointer;color:var(--g);font-weight:600;font-size:14px}
+.pfile{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:var(--soft)}
+.pfile .thumb{height:100%;filter:brightness(.7)}
+.pfin{position:absolute;left:16px;bottom:16px;right:16px;display:grid;gap:4px;color:#fff}
+.pfin .tag{justify-self:start}
+.pfin b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+@media(max-width:600px){.pfile{border-radius:0;margin:0 -16px}}
 .demo{display:grid;gap:8px;border:1px dashed var(--g);border-radius:12px;padding:12px;background:color-mix(in srgb,var(--g) 6%,transparent)}
 .demo code{font-family:ui-monospace,Menlo,monospace;word-break:break-all}
 .drow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
@@ -813,7 +819,28 @@ function aiLesson(c,t,q){
   if(/quiz|question/i.test(q))return `Quick check on "${t}": 1) What is the goal of this lesson in one sentence? 2) Which step comes first? 3) What mistake should you avoid? Write your answers here and I will check them.`;
   if(/practi/i.test(q))return `Practice task (15 minutes): repeat what "${t}" shows on your own project. When you finish, compare your result with the lesson and note one thing to improve. Post it in the classroom if you want feedback from the instructor.`;
   return `Good question. In "${t}" the idea is to learn one step, then practise it straight away. Re-watch the part you are unsure about, try it yourself, then ask me again with the exact step and I will go deeper.`}
+function renderPLearn(c,sec){
+  const u=st.user,F=FILES[c.id]||[['Files',c.files||'ZIP']],n=F.length,DL=(u.dl=u.dl||{})[c.id]=(u.dl||{})[c.id]||[],N=u.notes=u.notes||{};
+  const i=sec!==''&&!isNaN(+sec)?Math.min(n-1,Math.max(0,+sec)):0,f=F[i],got=DL.includes(i),key='p'+c.id+'-'+i,tab=st.ptab||'ov',pct=Math.round(DL.length/n*100);
+  const side=`<details class="lside" id="lside" ${matchMedia('(max-width:900px)').matches?'':'open'}><summary><span><b>Product content</b><br><span class="small mut">${DL.length} of ${n} downloaded</span></span></summary><div class="bar" style="margin:0 14px 10px"><i style="width:${pct}%"></i></div><div class="lsl">${F.map((x,xi)=>`<a class="lsi ${xi===i?'on':''}" href="#learn-${c.id}-${xi}"><span class="ck ${DL.includes(xi)?'ok':''}">${DL.includes(xi)?'✓':''}</span><span class="lst">${esc(x[0])}<br><span class="small mut">${esc(x[1])}</span></span></a>`).join('')}</div></details>`;
+  const tabs=[['ov','Overview'],['use','How to use'],['notes','Notes']];
+  const tbody=tab==='ov'?`<div class="box"><h3>About this product</h3><p>${esc(DESC[c.id]||c.t)}</p><p class="small mut" style="margin:0">By ${esc(c.inst)} · ${n} files · ${esc(c.files||'')} · Commercial use licence · Free updates</p></div>`
+    :tab==='use'?`<div class="box"><h3>How to use these files</h3><ol style="margin:0;padding-left:20px;display:grid;gap:6px"><li>Open a file on the left to see what is inside.</li><li>Tap <b>Download</b>. The file opens from the instructor's Google Drive.</li><li>Edit it in ${esc(f[1])} and use it in your own projects.</li><li>When the instructor updates the files, you get the new version here for free.</li></ol></div>`
+    :`<div class="box" style="display:grid;gap:10px"><label for="nt" style="margin:0"><b>Your notes for this file</b></label><textarea id="nt" rows="5" placeholder="Write what you want to remember">${esc(N[key]||'')}</textarea><div><button class="btn pri" id="ntgo">Save note</button></div><span class="small mut">Only you can see your notes.</span></div>`;
+  $('#learnBox').innerHTML=`<div class="lhead"><a class="small" href="#student-courses">← My courses</a><div class="lht"><h1>${esc(c.t)}</h1><div class="lprog"><div class="bar"><i style="width:${pct}%"></i></div><span class="small nw">${DL.length} of ${n} files downloaded</span></div></div></div>
+  <div class="lrn"><div class="lpl"><div class="pfile">${thumb({...c,h:(c.h+i*40)%360})}<div class="pfin"><span class="tag dp">${esc(f[1])}</span><b>${esc(f[0])}</b><span class="small">File ${i+1} of ${n}</span></div></div></div>
+  <div class="linf"><span class="small mut">File ${i+1} of ${n} · ${esc(c.t)}</span><h2>${esc(f[0])}</h2><div class="lnav"><a class="btn" ${i>0?`href="#learn-${c.id}-${i-1}"`:'aria-disabled="true" tabindex="-1"'}>← Previous</a><button class="btn ${got?'':'pri'}" id="pDl">${got?'✓ Downloaded':'Download'}</button><a class="btn" ${i<n-1?`href="#learn-${c.id}-${i+1}"`:'aria-disabled="true" tabindex="-1"'}>Next →</a></div><button class="lnk small" id="pAll" style="justify-self:start">Download all ${n} files</button></div>
+  ${side}
+  <div class="ltabs"><div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t[0]===tab}" class="${t[0]===tab?'on':''}" data-pt="${t[0]}">${t[1]}</button>`).join('')}</div><div>${tbody}</div></div></div>`;
+  const re=()=>renderPLearn(c,String(i));
+  $('#pDl').onclick=()=>{if(!got)DL.push(i);toast('Downloading "'+f[0]+'". In the real build it opens from the instructor\'s Google Drive.');re()};
+  $('#pAll').onclick=()=>{F.forEach((_,x)=>{if(!DL.includes(x))DL.push(x)});toast('Downloading all '+n+' files as one ZIP');re()};
+  $$('[data-pt]').forEach(b=>b.onclick=()=>{st.ptab=b.dataset.pt;re()});
+  const ng=$('#ntgo');if(ng)ng.onclick=()=>{N[key]=$('#nt').value;toast('Note saved')};
+  window.scrollTo(0,0);
+}
 function renderLearn(id,sec){
+  {const pc=C.find(x=>x.id===id);if(pc&&pc.type==='product'){renderPLearn(pc,sec);return}}
   const c=C.find(x=>x.id===id),u=st.user,L=lessons(c),D=doneSet(c),n=L.length,p=u.prog[c.id]||0;
   let i=sec==='cert'?Math.max(0,n-1):sec!==''&&!isNaN(+sec)?Math.min(n-1,Math.max(0,+sec)):(()=>{const f=[...Array(n).keys()].find(x=>!D.includes(x));return f===undefined?n-1:f})();
   const l=L[i],isD=D.includes(i),key=c.id+'-'+i,tab=st.ltab||'ai';
@@ -878,8 +905,8 @@ function renderCourse(id){
     :[['v',hm(S.min)+' of video in '+S.v+' lessons'],['q',S.q+' quizzes'],['a',S.a+' practical assignments'],['r',S.r+' resources, viewed inside Arif School'],['v',c.cert?'Certificate of completion':'No certificate (free course)'],['r','Lifetime access'],['r','Private classroom and community'],['q','Arif AI tutor for this course']];
   const learn=k?['Instant download after payment','Editable files you can reuse','Free updates from the instructor','Files delivered by Google Drive link']:c.id===1?['Cut, trim and organise footage','Use J-cuts, L-cuts and transitions with purpose','Colour correct and grade clips','Export for YouTube, TikTok and clients','Edit audio so voices are clear','Build a portfolio to win clients']:['Core ideas of '+c.cat.toLowerCase()+' explained simply','Hands-on practice in every section','A final project for your portfolio','Answers to your questions in the community'];
   const buyBtns=own?`<span class="bprice">${money(c.price)}</span><div class="ownbox">This is your ${k?'product':'course'}</div><a class="btn pri big" href="#instructor-editc-${c.id}">Edit ${k?'product':'course'}</a><p class="small mut" style="margin:0">Changes go to admin review. Students keep the live version until it is approved.</p>`
-    :has?`<div class="ownbox">${k?'You own this product':'You are enrolled'} · lifetime access</div>${k?'<button class="btn pri big" data-toast="Download opens from the instructor\'s Google Drive link">Download files</button>':`<a class="btn pri big" href="#learn-${c.id}">${(st.user.prog||{})[c.id]?'Continue learning':'Start learning'}</a>`}`
-    :`<span class="bprice">${money(c.price)}</span><button class="btn pri big" data-buy="enrol">${c.price===0?(k?'Get it free':'Enroll for free'):(k?'Get this product':'Enroll now')}</button><button class="btn big fav ${isFav?'on':''}" data-fav aria-pressed="${isFav}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> ${isFav?'Saved to favorites':'Save to favorites'}</button>`;
+    :has?`<div class="ownbox">${k?'You own this product':'You are enrolled'} · lifetime access</div>${k?`<a class="btn pri big" href="#learn-${c.id}">Open product content</a>`:`<a class="btn pri big" href="#learn-${c.id}">${(st.user.prog||{})[c.id]?'Continue learning':'Start learning'}</a>`}`
+    :`<span class="bprice">${money(c.price)}</span><button class="btn pri big" data-buy="enrol">${c.price===0?'Enroll for free':'Enroll now'}</button><button class="btn big fav ${isFav?'on':''}" data-fav aria-pressed="${isFav}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> ${isFav?'Saved to favorites':'Save to favorites'}</button>`;
   const pv=k?[]:cur.flatMap(x=>x.l).filter(l=>l[3]).slice(0,2);
   const G=k?[{k:'p',t:'Cover',h:0},{k:'p',t:'Inside the pack',h:40},{k:'p',t:'Example in use',h:80},{k:'p',t:'Editable files',h:120}]:[...pv.map(l=>({k:'v',t:l[0],m:l[2]})),{k:'i',t:'Inside the course: editing timeline',n:1},{k:'i',t:'Inside the course: colour grading',n:2}];
   const galMain=i=>{const g=G[i];return g.k==='v'?`<div class="player" id="player">${thumb({...c,type:'course',h:(c.h+i*25)%360})}<button class="pbtn" id="pbtn" aria-label="Play free preview"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="pbar"><span class="ptag">Free preview</span><span id="ptitle">${esc(g.t)}</span><span class="nw" id="ptime">${g.m}:00</span><div class="pprog"><i></i></div></div></div>`
@@ -920,7 +947,7 @@ function renderCourse(id){
   ${affBtn}
   <p class="note" style="margin:0">No change-of-mind refunds. Check the ${k?'description':'preview and curriculum'} before buying.</p></div></aside>`;
   $$('[data-buy]').forEach(b=>b.onclick=()=>{const go=()=>{if(enr().includes(c.id)){renderCourse(c.id);return}
-      if(c.price===0){st.user.enrolled.push(c.id);renderNav();toast(k?'Added to My courses. Your download is ready.':'Enrolled for free. Your classroom and community are unlocked.');renderCourse(c.id);return}
+      if(c.price===0){st.user.enrolled.push(c.id);renderNav();toast(k?'Enrolled for free. Your files are ready in My courses.':'Enrolled for free. Your classroom and community are unlocked.');if(k)location.hash='learn-'+c.id;else renderCourse(c.id);return}
       checkout([c.id])};
     if(needStudent(go,k?'Log in or create an account to get this product.':'Log in or create an account to enrol in this course.'))return;go()});
   $$('[data-fav]').forEach(b=>b.onclick=()=>{const go=add=>{const f=st.user.fav=st.user.fav||[],i=f.indexOf(c.id);if(i<0||add===true){if(i<0)f.push(c.id);toast('Saved to your favorites')}else{f.splice(i,1);toast('Removed from favorites')}renderCart();renderCourse(c.id)};if(needStudent(()=>go(true),'Log in to save courses to your favorites.'))return;go()});
@@ -964,7 +991,7 @@ function checkout(ids){
       if(!L.some(c=>pFits(x,c))){E.textContent='This code does not work for this course';return}
       pr=x;$('#pcBox').hidden=true;drawT();toast(x.pct+'% discount applied')};
     $('#pcIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#pcGo').click()}};
-    $('#payNow').onclick=()=>{if(pr)pr.used++;ids.forEach(i=>{if(!st.user.enrolled.includes(i))st.user.enrolled.push(i)});closeModal();refreshUI();const fc=ids.map(i=>C.find(c=>c.id===i)).find(c=>c.type==='course');toast('Payment confirmed. You are enrolled. Start learning now.');location.hash=fc?'learn-'+fc.id:'student-courses'}});
+    $('#payNow').onclick=()=>{if(pr)pr.used++;ids.forEach(i=>{if(!st.user.enrolled.includes(i))st.user.enrolled.push(i)});closeModal();refreshUI();const fc=ids.map(i=>C.find(c=>c.id===i)).find(c=>c.type==='course')||C.find(c=>c.id===ids[0]);toast(fc&&fc.type==='product'?'Payment confirmed. You are enrolled. Your files are ready.':'Payment confirmed. You are enrolled. Start learning now.');location.hash=fc?'learn-'+fc.id:'student-courses'}});
 }
 /* school */
 const AV=['#16A34A','#0a0a0a','#0f7a37','#b88a00','#334155','#15803d'];
@@ -1060,7 +1087,7 @@ function renderStudent(sec){
     <div class="box"><div class="secthd"><h3>Affiliate earnings</h3><a class="small" href="#student-earnings">Details</a></div><div class="kpis" style="margin-top:10px"><div class="kpi g"><span class="small">ETB</span><b>${BAL.ETB.toLocaleString()}</b></div><div class="kpi"><span class="small mut">USD</span><b>$${BAL.USD.toFixed(2)}</b></div></div></div></div>`;
   }else if(sec==='courses'){
     const f=st.cf||'All',L=E.filter(c=>f==='All'||(f==='Digital products'?c.type==='product':c.type==='course'&&(f==='Completed')===(pr(c.id)>=100)));
-    const pcard=c=>`<div class="card ccard">${thumb(c)}<div class="in"><span class="tag dp">Digital product</span><h3>${esc(c.t)}</h3><span class="small mut">${esc(c.inst)}</span><span class="small nxt">${(FILES[c.id]||[]).length} files · ${esc(c.files)}</span><div class="pfoot"><span class="small mut">Yours to keep · download any time</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm pri" data-toast="Download opens from the instructor's Google Drive link">Download</button><a class="btn sm" href="#course-${c.id}">Details</a></div></div></div>`;
+    const pcard=c=>`<div class="card ccard">${thumb(c)}<div class="in"><span class="tag dp">Digital product</span><h3>${esc(c.t)}</h3><span class="small mut">${esc(c.inst)}</span><span class="small nxt">${((st.user.dl||{})[c.id]||[]).length} of ${(FILES[c.id]||[]).length} files downloaded · ${esc(c.files)}</span><div class="pfoot"><span class="small mut">Yours to keep · download any time</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm pri" href="#learn-${c.id}">${((st.user.dl||{})[c.id]||[]).length?'Open':'Start'}</a><a class="btn sm" href="#course-${c.id}">Details</a></div></div></div>`;
     h=head('My courses',`${cs.length} video course${cs.length===1?'':'s'} · ${ps.length} digital product${ps.length===1?'':'s'} · lifetime access`,'<a class="btn" href="#home">Find more</a>')+`<div class="chips">${['All','In progress','Completed','Digital products'].map(x=>`<button class="chip ${x===f?'on':''}" data-cf="${x}">${x}</button>`).join('')}</div>`+(L.length?`<div class="cgrid">${L.map(c=>c.type==='product'?pcard(c):ccard(c)).join('')}</div>`:empty(E.length?'Nothing here yet':'Nothing here yet',E.length?'Try another filter.':'Video courses and digital products you get appear here.','<a class="btn pri" href="#home">Discover courses</a>'));
   }else if(sec==='schools'){
     const S=[...new Set(cs.map(c=>c.inst))];
@@ -1381,7 +1408,7 @@ function route(){
   if(v==='student'&&!isStu()){if(!st.user){st.pending=()=>{if(isStu())location.hash='student'};openAuth('Log in to see your learning.');v='home'}else{location.hash=isIns()?'instructor':'admin';return}}
   if(v==='instructor'&&!isIns()){if(!st.user){location.hash='teach';return}if(isStu()){toast('Switch to instructor from your profile menu');location.hash='student';return}location.hash='admin';return}
   if(v==='admin'&&!isAdm()){if(!st.user){st.pending=()=>{if(isAdm())location.hash='admin'};openAuth('Staff log in. Use the admin demo account below.');v='home'}else{toast('Staff only');location.hash='home';return}}
-  if(v==='learn'&&!(isStu()&&st.user.enrolled.includes(id)&&(C.find(x=>x.id===id)||{}).type==='course')){if(!st.user){st.pending=()=>{location.hash=h};openAuth('Log in to continue learning.')}else toast('Enrol in this course to start learning');location.hash='course-'+id;return}
+  if(v==='learn'&&!(isStu()&&st.user.enrolled.includes(id)&&C.some(x=>x.id===id))){if(!st.user){st.pending=()=>{location.hash=h};openAuth('Log in to continue learning.')}else toast('Enrol in this course to start learning');location.hash='course-'+id;return}
   if(isIns()){
     const c=v==='course'?C.find(x=>x.id===id):null;
     if(v==='home'||v==='student'||(v==='course'&&(!c||c.inst!==st.user.school))){toast('You are in your instructor profile. Switch to student from your profile menu to browse and buy.');location.hash='instructor';return}
