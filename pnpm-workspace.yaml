@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Keep one Vite and one Vitest in the whole workspace (the copies Vite+ bundles),
+# so @effect/vitest and `vp test` share the same runner.
+overrides:
+  vite@*: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vitest@*: 5.1.2

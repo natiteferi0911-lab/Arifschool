@@ -1,0 +1,20 @@
+{
+  // Transitional project: the prototype's screens, moved to TypeScript as they were.
+  // Checked with looser rules until each screen is rebuilt as a strict Effect UI component.
+  "extends": "../../../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "../../dist/legacy-types",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": [],
+    "strict": false,
+    "noImplicitAny": false,
+    "noUncheckedIndexedAccess": false,
+    "exactOptionalPropertyTypes": false
+  },
+  "include": ["."],
+  "exclude": [],
+  "references": [{ "path": "../../../../packages/domain" }]
+}
