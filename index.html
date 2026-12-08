@@ -364,7 +364,11 @@ footer.mini a,footer.mini span{font-size:14px;opacity:1;padding:2px 0}
 .mdl .mbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--card);border-radius:18px;padding:24px;display:grid;gap:12px}
 .mbox h2{padding-right:36px}
 .x{position:absolute;right:10px;top:10px;border:0;background:none;font-size:26px;line-height:1;width:40px;height:40px;border-radius:8px;color:var(--mut)}
-.qlog{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:12px}
+.demo{display:grid;gap:8px;border:1px dashed var(--g);border-radius:12px;padding:12px;background:color-mix(in srgb,var(--g) 6%,transparent)}
+.demo code{font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.demo code{word-break:normal;overflow-wrap:anywhere}
+@media(max-width:480px){.drow{grid-template-columns:1fr 1fr}.drow>div{grid-column:1/-1}}
 .testbar{position:fixed;left:12px;bottom:12px;z-index:40;background:#0a0a0a;color:#fff;border-radius:12px;padding:6px 8px 6px 12px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .testbar select{min-height:34px;width:auto;font-size:14px;padding:2px 6px;background:#1f1f1f;color:#fff;border-color:#333}
 .ownbox{background:var(--gs);color:var(--gd);border-radius:10px;padding:10px 12px;font-weight:600;font-size:14px;text-align:center}
@@ -676,10 +680,11 @@ const ICO={v:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" 
 const st={cur:'ETB',cat:'All',type:'Courses',price:'All',q:'',lvl:'',lang:'',cart:[],plan:'free',tab:'community',chan:'All'};
 const saveCart=()=>{};
 /* accounts and roles (prototype) */
-const USERS={student:{name:'Hana Tesfaye',ini:'HT',email:'hana@example.com',info:{fn:'Hana',ln:'Tesfaye',gn:'Girma',dob:'1999-03-14',gender:'Female',cc:'+251',phone:'911 234 567',country:'Ethiopia',city:'Addis Ababa',dis:'No'},ev:true,pv:false,tfa:false,idv:'none',roles:['student'],ref:'HANA24',fav:[2,7],enrolled:[1,3,5,9],prog:{1:62,3:96,5:100}},
-instructor:{plan:'pro',name:'Samuel Bekele',ini:'SB',email:'samuel@example.com',info:{fn:'Samuel',ln:'Bekele',gn:'Alemu',dob:'1990-07-02',gender:'Male',cc:'+251',phone:'922 456 789',country:'Ethiopia',city:'Addis Ababa',dis:'No'},ev:true,pv:true,tfa:true,idv:'verified',roles:['instructor','student'],school:'Creative Academy',ref:'SAMU31',fav:[],enrolled:[],prog:{}},
-admin:{name:'Arif School staff',ini:'AS',email:'staff@example.com',roles:['admin'],fav:[],enrolled:[],prog:{}}};
+const USERS={student:{name:'Hana Tesfaye',ini:'HT',email:'student@arifschool.demo',info:{fn:'Hana',ln:'Tesfaye',gn:'Girma',dob:'1999-03-14',gender:'Female',cc:'+251',phone:'911 234 567',country:'Ethiopia',city:'Addis Ababa',dis:'No'},ev:true,pv:false,tfa:false,idv:'none',roles:['student'],ref:'HANA24',fav:[2,7],enrolled:[1,3,5,9],prog:{1:62,3:96,5:100}},
+instructor:{plan:'pro',name:'Samuel Bekele',ini:'SB',email:'instructor@arifschool.demo',info:{fn:'Samuel',ln:'Bekele',gn:'Alemu',dob:'1990-07-02',gender:'Male',cc:'+251',phone:'922 456 789',country:'Ethiopia',city:'Addis Ababa',dis:'No'},ev:true,pv:true,tfa:true,idv:'verified',roles:['instructor','student'],school:'Creative Academy',ref:'SAMU31',fav:[],enrolled:[],prog:{}},
+admin:{name:'Arif School staff',ini:'AS',email:'admin@arifschool.demo',roles:['admin'],fav:[],enrolled:[],prog:{}}};
 st.user=null;st.role=null;st.pending=null;st.cm=-1;st.pendingHash='';st.gi=0;st.gid=0;
+const DEMO_PW='Arif1234';
 const isStu=()=>st.role==='student',isIns=()=>st.role==='instructor',isAdm=()=>st.role==='admin';
 const enr=()=>isStu()?st.user.enrolled:[];
 const isMember=()=>(isIns()&&st.user.school==='Creative Academy')||enr().some(i=>[1,2,3].includes(i));
@@ -692,8 +697,11 @@ function openAuth(msg){
   <form id="lf" style="display:grid;gap:10px" novalidate><div><label for="le">Email or phone</label><input id="le" autocomplete="username"></div><div><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password"></div><span class="err" id="lerr"></span><button class="btn pri big">Log in</button><button type="button" class="lnk" id="forgot" style="justify-self:start">Forgot password?</button></form>
   <button class="btn big" data-toast="Google sign-in connects in the real build">Continue with Google</button>
   <p class="small" style="margin:0">New to Arif School? <a href="#join" data-x>Create an account</a> and choose Student or Instructor.</p>
-  <div class="qlog"><span class="small mut">Prototype quick login:</span><button class="btn sm" data-login="student">Sample student</button><button class="btn sm" data-login="instructor">Sample instructor</button></div>`,()=>{
-    $('#lf').onsubmit=e=>{e.preventDefault();if(!$('#le').value.trim()||!$('#lp').value){$('#lerr').textContent='Enter your email or phone and your password';return}login('student')};
+  <div class="demo"><b class="small">Demo accounts</b><span class="small mut">Password for all three: <code>${DEMO_PW}</code></span>
+  ${[['student','Student'],['instructor','Instructor'],['admin','Admin (staff)']].map(([k,l])=>`<div class="drow"><div><b class="small">${l}</b><br><code class="small">${USERS[k].email}</code></div><button type="button" class="btn sm" data-fill="${k}">Fill in</button><button type="button" class="btn sm pri" data-login="${k}">Log in</button></div>`).join('')}</div>`,()=>{
+    $$('#mbox [data-fill]').forEach(b=>b.onclick=()=>{$('#le').value=USERS[b.dataset.fill].email;$('#lp').value=DEMO_PW;$('#lerr').textContent='';$('#lf button.pri').focus()});
+    $('#lf').onsubmit=e=>{e.preventDefault();const em=$('#le').value.trim().toLowerCase(),pw=$('#lp').value;if(!em||!pw){$('#lerr').textContent='Enter your email or phone and your password';return}
+      const k=Object.keys(USERS).find(x=>USERS[x].email===em);if(!k||pw!==DEMO_PW){$('#lerr').textContent='Wrong email or password. Use one of the demo accounts below.';return}login(k)};
     $$('#mbox [data-login]').forEach(b=>b.onclick=()=>login(b.dataset.login));
     $('#forgot').onclick=()=>openModal(`<button class="x" data-x aria-label="Close">×</button><h2>Reset your password</h2><p class="mut" style="margin:0">Enter the email or phone number on your account. We send a reset link or a 6-digit code.</p><div><label for="fe">Email or phone</label><input id="fe"></div><span class="err" id="ferr"></span><button class="btn pri big" id="fgo">Send reset link</button><button class="lnk" id="fback" style="justify-self:start">Back to log in</button>`,()=>{$('#fgo').onclick=()=>{if(!$('#fe').value.trim()){$('#ferr').textContent='Enter your email or phone';return}closeModal();toast('If an account exists, we have sent a reset link. Check your email or SMS.')};$('#fback').onclick=()=>openAuth('')});
   });
@@ -1340,7 +1348,7 @@ function route(){
   if(!document.querySelector(`[data-view="${v}"]`))v='home';
   if(v==='student'&&!isStu()){if(!st.user){st.pending=()=>{if(isStu())location.hash='student'};openAuth('Log in to see your learning.');v='home'}else{location.hash=isIns()?'instructor':'admin';return}}
   if(v==='instructor'&&!isIns()){if(!st.user){location.hash='teach';return}if(isStu()){toast('Switch to instructor from your profile menu');location.hash='student';return}location.hash='admin';return}
-  if(v==='admin'&&!isAdm()){toast('Staff only');location.hash='home';return}
+  if(v==='admin'&&!isAdm()){if(!st.user){st.pending=()=>{if(isAdm())location.hash='admin'};openAuth('Staff log in. Use the admin demo account below.');v='home'}else{toast('Staff only');location.hash='home';return}}
   if(v==='learn'&&!(isStu()&&st.user.enrolled.includes(id)&&(C.find(x=>x.id===id)||{}).type==='course')){if(!st.user){st.pending=()=>{location.hash=h};openAuth('Log in to continue learning.')}else toast('Enrol in this course to start learning');location.hash='course-'+id;return}
   if(isIns()){
     const c=v==='course'?C.find(x=>x.id===id):null;
