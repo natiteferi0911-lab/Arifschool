@@ -62,7 +62,7 @@ export const shell = `
 
 <!-- INSTRUCTOR -->
 <section data-view="instructor"><div class="band"><div class="wrap dash">
-  <nav class="side"><a href="#instructor">Dashboard</a><a href="#instructor-courses">My courses</a><a href="#instructor-students">Students</a><a href="#instructor-community" data-com>Community</a><a href="#school" data-com>My school</a><a href="#instructor-marketing">Marketing</a><a href="#instructor-analytics">Analytics</a><a href="#instructor-earnings">Earnings</a><a href="#pricing">Your plan</a><a href="#instructor-settings">Account settings</a></nav>
+  <nav class="side"><a href="#instructor">Dashboard</a><a href="#instructor-courses">My courses</a><a href="#instructor-students">Students</a><a href="#instructor-community" data-com>Student questions</a><a href="#school" data-com>My school</a><a href="#instructor-marketing">Marketing</a><a href="#instructor-analytics">Analytics</a><a href="#instructor-earnings">Earnings</a><a href="#pricing">Your plan</a><a href="#instructor-settings">Account settings</a></nav>
   <div id="insOv" style="display:grid;gap:24px"></div>
   <div id="insSec" style="display:grid;gap:20px" hidden></div>
 </div></div></section>
