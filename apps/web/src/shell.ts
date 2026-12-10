@@ -29,7 +29,7 @@ export const shell = `
       <div class="bigsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q2" placeholder="Search for anything" aria-label="Search courses, products and instructors"></div>
       <div class="tswitch" role="tablist" aria-label="What to browse"><button role="tab" data-ty="Courses" class="on">Courses <span id="nC"></span></button><button role="tab" data-ty="Products">Digital products <span id="nP"></span></button></div>
     </div>
-    <div class="catrow"><div class="chips" id="fCat"></div><button class="chip" id="moreF" aria-expanded="false">Filter</button></div>
+    <div class="catrow"><div class="chips" id="fCat"></div><button class="chip" id="moreF" aria-expanded="false">Filter</button></div><div class="chips subcats" id="fSub" hidden></div>
     <div class="morefilters" id="moreBox" hidden>
       <div><label>Price</label><div class="chips" id="fPrice"></div></div>
       <div><label for="fLevel">Difficulty</label><select id="fLevel"><option value="">Any level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
@@ -101,6 +101,7 @@ export const shell = `
       <div><label for="em">Email</label><input id="em" type="email" required autocomplete="email"></div>
       <div class="w2"><label for="pw">Password</label><input id="pw" type="password" required autocomplete="new-password"><div class="pw"><i id="pwBar"></i></div><span class="small mut" id="pwTxt">8+ characters with upper and lower case, a number and a symbol</span></div>
       <div class="full inl"><input type="checkbox" id="tos"><label for="tos" style="margin:0;font-weight:500">I accept the terms and conditions and privacy policy</label></div>
+      <div class="full inl"><input type="checkbox" id="cons" data-noreq><label for="cons" data-noreq style="margin:0;font-weight:500">Arif School may count me in reports about who it reaches, without my name (optional)</label></div>
       <div class="full err" id="regErr" role="alert"></div>
       <div class="full"><button class="btn pri" style="width:100%">Create account</button></div>
     </form>
