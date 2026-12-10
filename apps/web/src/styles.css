@@ -807,3 +807,8 @@ footer.site .wrap{grid-template-columns:minmax(0,1fr)!important}
 .favchip{display:inline-flex;align-items:center;gap:6px}
 .dash .side [data-sup]{cursor:pointer}
 .bcard .earn,.mbuy .earn{background:var(--gs);border:1px solid color-mix(in srgb,var(--g) 55%,transparent);border-radius:12px;padding:14px 16px;display:grid;gap:6px;justify-items:start;margin:0}
+.fctl{display:flex;align-items:center;gap:8px;flex:none}
+.fctl .fsort{margin:0}
+.fctl .fsort select{min-height:40px;padding-block:8px}
+.idimg.none{display:grid;place-items:center;font-size:13px}
+@media (max-width:560px){.catrow{flex-wrap:wrap}.catrow .chips{flex-basis:100%}.fctl{width:100%}.fctl .fsort{flex:1;width:auto}.fctl .fsort select{width:100%}}

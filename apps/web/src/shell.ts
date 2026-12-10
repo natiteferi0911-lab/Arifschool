@@ -29,7 +29,7 @@ export const shell = `
       <div class="bigsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q2" placeholder="Search for anything" aria-label="Search courses, products and instructors"></div>
       <div class="tswitch" role="tablist" aria-label="What to browse"><button role="tab" data-ty="Courses" class="on"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="13" height="14" rx="2"/><path d="M15.5 10l6-3.5v11l-6-3.5"/></svg> Courses</button><button role="tab" data-ty="Products"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg> Digital products</button></div>
     </div>
-    <div class="catrow"><div class="chips" id="fCat"></div><div class="fwrap"><button class="fbtn" id="moreF" aria-expanded="false" aria-controls="moreBox"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg> <span>Filters</span><b class="fcnt" id="fCnt" hidden></b></button>
+    <div class="catrow"><div class="chips" id="fCat"></div><div class="fctl"><div class="fsort"><select id="fSort" data-noreq aria-label="Sort by"><option value="pop">Most popular</option><option value="new">Newest</option><option value="rate">Highest rated</option><option value="low">Lowest price</option><option value="high">Highest price</option></select></div><div class="fwrap"><button class="fbtn" id="moreF" aria-expanded="false" aria-controls="moreBox"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg> <span>Filters</span><b class="fcnt" id="fCnt" hidden></b></button>
         <div class="fpanel" id="moreBox" hidden>
           <div><label for="fCatS" data-noreq>Category</label><select id="fCatS" data-noreq></select></div>
           <div><label for="fSubS" data-noreq>Subcategory</label><select id="fSubS" data-noreq></select></div>
@@ -37,10 +37,10 @@ export const shell = `
           <div><label for="fLevel" data-noreq>Level</label><select id="fLevel" data-noreq><option value="">Any level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
           <div class="fpfoot"><button type="button" class="btn" id="fClear">Clear all</button><button type="button" class="btn pri" id="fDone">Show results</button></div>
         </div>
-      </div></div><div class="chips subcats" id="fSub" hidden></div>
+      </div></div></div><div class="chips subcats" id="fSub" hidden></div>
     <div class="fbar">
       <p class="mut small" id="count" style="margin:0"></p>
-      <div class="fsort"><label for="fSort" data-noreq>Sort by</label><select id="fSort" data-noreq><option value="pop">Most popular</option><option value="new">Newest</option><option value="rate">Highest rated</option><option value="low">Lowest price</option><option value="high">Highest price</option></select></div>
+
     </div>
     <div class="grid dgrid" id="grid"></div>
     <div class="pager"><button class="on" aria-current="page">1</button><button disabled>2</button><button disabled>3</button></div>
