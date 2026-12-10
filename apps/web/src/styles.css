@@ -851,3 +851,22 @@ footer.site .wrap{grid-template-columns:minmax(0,1fr)!important}
 @keyframes okpop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.okc{animation:none}}
 .wcur button[disabled]{cursor:default;opacity:1}
+.bcard .bprow,.mbuy .bprow{justify-content:center}
+/* notification pop-up */
+#npop{position:fixed;z-index:120;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 48px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.06);max-height:min(70vh,520px);display:flex;flex-direction:column;animation:npin .16s ease-out;transform-origin:var(--ax,90%) -8px}
+#npop::before{content:"";position:absolute;top:-7px;left:calc(var(--ax,90%) - 7px);width:12px;height:12px;background:var(--card);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+#npop .nph{display:flex;align-items:center;gap:8px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+#npop .nph b{font-size:16px}
+#npop .npc{background:var(--gs);color:var(--gd,var(--g));font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+#npop .nph .lnk{margin-left:auto}
+#npop .npl{overflow:auto;padding:6px;display:grid;gap:2px}
+#npop .nrow{width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:10px;display:flex;gap:10px;cursor:pointer;color:inherit;font:inherit}
+#npop .nrow:hover,#npop .nrow:focus-visible{background:var(--soft)}
+#npop .nrow.new{background:var(--gs)}
+#npop .npe{padding:18px;text-align:center;margin:0}
+@keyframes npin{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#npop{animation:none}}
+.flrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px;align-items:center}
+.flrow>span{grid-column:1/-1;margin-top:-4px}
+.flrow input.bad{border-color:var(--red,#dc2626)}
+@media (max-width:560px){.flrow{grid-template-columns:minmax(0,1fr) auto}.flrow input[data-ff]{grid-column:1/2;grid-row:2}}
