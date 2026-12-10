@@ -359,7 +359,7 @@ test("sign-up starts with a simple role choice, then two short steps", async ({ 
 })
 
 test("footer pages, sort menu and the course side card", async ({ page }) => {
-  await expect(page.locator("footer.site")).toContainText("Follow Us")
+  await expect(page.locator("footer.site")).toContainText("Arifget")
   await page.locator("footer.site a", { hasText: "About" }).click()
   await expect(page.locator('[data-view="about"]')).toBeVisible()
   await page.locator("footer.site a", { hasText: "Blog" }).click()
@@ -388,4 +388,17 @@ test("lessons have no Overview or Transcript tab", async ({ page }) => {
   await expect(page.locator(".ltabs")).toContainText("Q&A")
   await expect(page.locator(".ltabs")).not.toContainText("Overview")
   await expect(page.locator(".ltabs")).not.toContainText("Transcript")
+})
+
+test("one Share block with the affiliate link; footer only on home pages", async ({ page }) => {
+  await viewAs(page, "student")
+  await go(page, "#course-1")
+  const card = page.locator(".buy:visible, .mbuy:visible").first()
+  await expect(card.locator(".shr")).toHaveCount(1)
+  await expect(card).not.toContainText("Share for free")
+  await expect(card).not.toContainText("This course includes")
+  await expect(card.locator("[data-afflink]")).toHaveText("Copy my affiliate link")
+  await expect(page.locator("footer.site")).toBeHidden()
+  await go(page, "#home")
+  await expect(page.locator("footer.site")).toBeVisible()
 })
