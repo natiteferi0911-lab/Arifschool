@@ -38,6 +38,7 @@ export const shell = `
     <p class="mut small" id="count" style="margin:0 0 12px"></p>
     <div class="grid dgrid" id="grid"></div>
     <div class="pager"><button class="on" aria-current="page">1</button><button disabled>2</button><button disabled>3</button></div>
+    <div id="homeStories"></div>
     <p class="note" style="text-align:center">Courses, instructors, prices and ratings on this page are sample data.</p>
   </div></div>
 </section>
