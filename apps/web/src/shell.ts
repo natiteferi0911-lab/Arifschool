@@ -3,7 +3,7 @@
 export const shell = `
 <header class="top"><div class="wrap">
   <div class="sw">
-    <a class="logo" href="#home" id="hdrLogo"><i id="hdrIcon">A</i><span id="hdrName">Arif School</span></a>
+    <a class="logo" href="#home" id="hdrLogo"><i id="hdrIcon" class="mk"><img src="/arif-mark.png" alt="" width="34" height="34"></i><span id="hdrName">Arif School</span></a>
     <button class="swb" id="swBtn" aria-label="Switch school" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <nav class="swm" id="nav" hidden></nav>
   </div>
