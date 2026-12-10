@@ -40,9 +40,9 @@ test("staff see the admin dashboard", async ({ page }) => {
   await expect(page.getByText("ID verification").first()).toBeVisible()
 })
 
-test("students get My communities in the profile menu", async ({ page }) => {
+test("the profile menu has no My communities list", async ({ page }) => {
   await viewAs(page, "student")
-  await expect(page.locator("#pmCom")).toBeAttached()
+  await expect(page.locator("#pmCom")).toHaveCount(0)
 })
 
 test("voice commands navigate", async ({ page }) => {

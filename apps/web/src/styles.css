@@ -798,3 +798,12 @@ footer.site a:hover{color:var(--ink);text-decoration:underline}
 footer.site .wrap{grid-template-columns:minmax(0,1fr)!important}
 .story footer{background:none;color:var(--mut);margin:0;padding:0;font-size:14px}
 .shr>b{margin-bottom:0}
+
+.catrow .fwrap{flex:none}
+.catrow .fpanel{left:auto;right:0}
+.fbar{margin:0 0 14px}
+.fbar #count{flex:1}
+.phrow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px}
+.favchip{display:inline-flex;align-items:center;gap:6px}
+.dash .side [data-sup]{cursor:pointer}
+.bcard .earn,.mbuy .earn{background:var(--gs);border:1px solid color-mix(in srgb,var(--g) 55%,transparent);border-radius:12px;padding:14px 16px;display:grid;gap:6px;justify-items:start;margin:0}

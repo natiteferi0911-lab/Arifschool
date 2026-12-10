@@ -29,8 +29,7 @@ export const shell = `
       <div class="bigsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q2" placeholder="Search for anything" aria-label="Search courses, products and instructors"></div>
       <div class="tswitch" role="tablist" aria-label="What to browse"><button role="tab" data-ty="Courses" class="on"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="13" height="14" rx="2"/><path d="M15.5 10l6-3.5v11l-6-3.5"/></svg> Courses</button><button role="tab" data-ty="Products"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg> Digital products</button></div>
     </div>
-    <div class="fbar">
-      <div class="fwrap"><button class="fbtn" id="moreF" aria-expanded="false" aria-controls="moreBox"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg> <span>Filters</span><b class="fcnt" id="fCnt" hidden></b></button>
+    <div class="catrow"><div class="chips" id="fCat"></div><div class="fwrap"><button class="fbtn" id="moreF" aria-expanded="false" aria-controls="moreBox"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg> <span>Filters</span><b class="fcnt" id="fCnt" hidden></b></button>
         <div class="fpanel" id="moreBox" hidden>
           <div><label for="fCatS" data-noreq>Category</label><select id="fCatS" data-noreq></select></div>
           <div><label for="fSubS" data-noreq>Subcategory</label><select id="fSubS" data-noreq></select></div>
@@ -38,7 +37,8 @@ export const shell = `
           <div><label for="fLevel" data-noreq>Level</label><select id="fLevel" data-noreq><option value="">Any level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
           <div class="fpfoot"><button type="button" class="btn" id="fClear">Clear all</button><button type="button" class="btn pri" id="fDone">Show results</button></div>
         </div>
-      </div>
+      </div></div><div class="chips subcats" id="fSub" hidden></div>
+    <div class="fbar">
       <p class="mut small" id="count" style="margin:0"></p>
       <div class="fsort"><label for="fSort" data-noreq>Sort by</label><select id="fSort" data-noreq><option value="pop">Most popular</option><option value="new">Newest</option><option value="rate">Highest rated</option><option value="low">Lowest price</option><option value="high">Highest price</option></select></div>
     </div>
@@ -63,13 +63,13 @@ export const shell = `
 
 <!-- STUDENT -->
 <section data-view="student"><div class="band"><div class="wrap dash">
-  <nav class="side"><a href="#student-courses">My courses</a><a href="#student-schools">My schools</a><a href="#student-favorites">Favorites</a><a href="#student-calendar">Calendar</a><a href="#student-earnings">Affiliate and earnings</a><a href="#student-settings">Account settings</a></nav>
+  <nav class="side"><a href="#student-courses">My courses</a><a href="#student-schools">My schools</a><a href="#student-calendar">Calendar</a><a href="#student-earnings">Affiliate and earnings</a><a href="#student-settings">Account settings</a><a role="button" tabindex="0" data-sup>Customer support</a></nav>
   <div id="stuMain" style="display:grid;gap:24px"></div>
 </div></div></section>
 
 <!-- INSTRUCTOR -->
 <section data-view="instructor"><div class="band"><div class="wrap dash">
-  <nav class="side"><a href="#instructor">Dashboard</a><a href="#instructor-courses">My courses</a><a href="#instructor-students">Students</a><a href="#instructor-community" data-com>Student questions</a><a href="#school" data-com>My school</a><a href="#instructor-marketing">Marketing</a><a href="#instructor-analytics">Analytics</a><a href="#instructor-earnings">Earnings</a><a href="#pricing">Your plan</a><a href="#instructor-settings">Account settings</a></nav>
+  <nav class="side"><a href="#instructor">Dashboard</a><a href="#instructor-courses">My courses</a><a href="#instructor-students">Students</a><a href="#instructor-community" data-com>Student questions</a><a href="#school" data-com>My school</a><a href="#instructor-marketing">Marketing</a><a href="#instructor-analytics">Analytics</a><a href="#instructor-earnings">Earnings</a><a href="#pricing">Your plan</a><a href="#instructor-settings">Account settings</a><a role="button" tabindex="0" data-sup>Customer support</a></nav>
   <div id="insOv" style="display:grid;gap:24px"></div>
   <div id="insSec" style="display:grid;gap:20px" hidden></div>
 </div></div></section>
@@ -100,8 +100,8 @@ export const shell = `
       <div class="pA"><label for="dob">Date of birth</label><input id="dob" type="date" required></div>
       <div class="pA"><label for="gen">Gender</label><select id="gen" required><option value="">Select</option><option>Male</option><option>Female</option></select></div>
       <div class="pA"><label for="dis">Disability</label><select id="dis"><option>No</option><option>Yes</option></select></div>
-      <div class="pB"><label for="cc">Country code</label><select id="cc"><option>+251</option><option>+254</option><option>+1</option><option>+44</option><option>+971</option></select></div>
-      <div class="pB w2"><label for="ph">Phone number</label><input id="ph" type="tel" required inputmode="tel" placeholder="9X XXX XXXX"></div>
+      
+      <div class="pB full phrow"><div><label for="cc">Code</label><select id="cc"><option>+251</option><option>+254</option><option>+1</option><option>+44</option><option>+971</option></select></div><div><label for="ph">Phone number</label><input id="ph" type="tel" required inputmode="tel" placeholder="9X XXX XXXX"></div></div>
       <div class="pB"><label for="ctry">Country</label><select id="ctry"></select></div>
       <div class="pB"><label for="city">City</label><select id="city"></select></div>
       <div class="pB"><label for="em">Email</label><input id="em" type="email" required autocomplete="email"></div>
