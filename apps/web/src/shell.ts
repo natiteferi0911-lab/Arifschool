@@ -27,15 +27,21 @@ export const shell = `
       <h1 id="dTitle">Learn skills that pay you</h1>
       <p>or <a href="#teach" id="dSub">teach your own</a></p>
       <div class="bigsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q2" placeholder="Search for anything" aria-label="Search courses, products and instructors"></div>
-      <div class="tswitch" role="tablist" aria-label="What to browse"><button role="tab" data-ty="Courses" class="on">Courses <span id="nC"></span></button><button role="tab" data-ty="Products">Digital products <span id="nP"></span></button></div>
+      <div class="tswitch" role="tablist" aria-label="What to browse"><button role="tab" data-ty="Courses" class="on"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="13" height="14" rx="2"/><path d="M15.5 10l6-3.5v11l-6-3.5"/></svg> Courses</button><button role="tab" data-ty="Products"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg> Digital products</button></div>
     </div>
-    <div class="catrow"><div class="chips" id="fCat"></div><button class="chip" id="moreF" aria-expanded="false">Filter</button></div><div class="chips subcats" id="fSub" hidden></div>
-    <div class="morefilters" id="moreBox" hidden>
-      <div><label>Price</label><div class="chips" id="fPrice"></div></div>
-      <div><label for="fLevel">Difficulty</label><select id="fLevel"><option value="">Any level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
-      <div><label for="fLang">Language</label><select id="fLang"><option value="">Any language</option><option>Amharic</option><option>English</option><option>Afaan Oromoo</option></select></div>
+    <div class="fbar">
+      <div class="fwrap"><button class="fbtn" id="moreF" aria-expanded="false" aria-controls="moreBox"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg> <span>Filters</span><b class="fcnt" id="fCnt" hidden></b></button>
+        <div class="fpanel" id="moreBox" hidden>
+          <div><label for="fCatS" data-noreq>Category</label><select id="fCatS" data-noreq></select></div>
+          <div><label for="fSubS" data-noreq>Subcategory</label><select id="fSubS" data-noreq></select></div>
+          <div><label for="fPriceS" data-noreq>Price</label><select id="fPriceS" data-noreq><option value="All">Any price</option><option value="Free">Free</option><option value="Paid">Paid</option></select></div>
+          <div><label for="fLevel" data-noreq>Level</label><select id="fLevel" data-noreq><option value="">Any level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+          <div class="fpfoot"><button type="button" class="btn" id="fClear">Clear all</button><button type="button" class="btn pri" id="fDone">Show results</button></div>
+        </div>
+      </div>
+      <p class="mut small" id="count" style="margin:0"></p>
+      <div class="fsort"><label for="fSort" data-noreq>Sort by</label><select id="fSort" data-noreq><option value="pop">Most popular</option><option value="new">Newest</option><option value="rate">Highest rated</option><option value="low">Lowest price</option><option value="high">Highest price</option></select></div>
     </div>
-    <p class="mut small" id="count" style="margin:0 0 12px"></p>
     <div class="grid dgrid" id="grid"></div>
     <div class="pager"><button class="on" aria-current="page">1</button><button disabled>2</button><button disabled>3</button></div>
     <div id="homeStories"></div>
@@ -83,34 +89,76 @@ export const shell = `
 <!-- JOIN -->
 <section data-view="join"><div class="band"><div class="wrap">
   <div class="reg">
-    <aside><h2>Create your Arif School account</h2><p>One account for learning and teaching. Add the other role any time without a second account.</p><p class="small" style="opacity:.85">You must be 18 or older.</p><button class="btn" style="background:#fff;color:#0a0a0a;border:0" type="button" data-toast="Google sign-in connects in the real build">Continue with Google</button></aside>
     <form id="regForm" class="r1" novalidate>
-      <div class="full" id="step1"><h3 style="margin-bottom:12px">How do you want to use Arif School?</h3><div class="rolepick big"><label><input type="radio" name="role" value="Student" checked><b>I want to learn</b><span class="small mut">Buy courses and digital products, join school communities and earn with affiliate links.</span></label><label><input type="radio" name="role" value="Instructor"><b>I want to teach</b><span class="small mut">Sell courses and digital products and run your own school. For individuals and institutions.</span></label></div><button type="button" class="btn pri big" id="toStep2" style="margin-top:14px">Continue</button><p class="small mut" style="margin:10px 0 0">Already have an account? <button type="button" class="lnk" id="regLogin">Log in</button></p></div>
-      <div class="full stepinfo">Signing up as <b id="roleLbl">Student</b> · <button type="button" class="lnk" id="backStep">Change</button></div>
-      <div class="full ins-only"><label>Instructor type</label><div class="rolepick"><label><input type="radio" name="itype" value="Individual" checked>Individual</label><label><input type="radio" name="itype" value="Institution">Institution</label></div></div>
-      <div class="full ins-only"><label for="sch">School or organisation name</label><input id="sch" placeholder="Name of your school"></div>
-      <div><label for="fn">First name</label><input id="fn" required autocomplete="given-name"></div>
-      <div><label for="ln">Father's name</label><input id="ln" required></div>
-      <div><label for="gn">Grandfather's name</label><input id="gn" required></div>
-      <div><label for="dob">Date of birth</label><input id="dob" type="date" required></div>
-      <div><label for="gen">Gender</label><select id="gen" required><option value="">Select</option><option>Male</option><option>Female</option></select></div>
-      <div><label for="dis">Disability</label><select id="dis"><option>No</option><option>Yes</option></select></div>
-      <div><label for="cc">Country code</label><select id="cc"><option>+251</option><option>+254</option><option>+1</option><option>+44</option><option>+971</option></select></div>
-      <div class="w2"><label for="ph">Phone number</label><input id="ph" type="tel" required inputmode="tel" placeholder="9X XXX XXXX"></div>
-      <div><label for="ctry">Country</label><select id="ctry"></select></div>
-      <div><label for="city">City</label><select id="city"></select></div>
-      <div><label for="em">Email</label><input id="em" type="email" required autocomplete="email"></div>
-      <div class="w2"><label for="pw">Password</label><input id="pw" type="password" required autocomplete="new-password"><div class="pw"><i id="pwBar"></i></div><span class="small mut" id="pwTxt">8+ characters with upper and lower case, a number and a symbol</span></div>
-      <div class="full inl"><input type="checkbox" id="tos"><label for="tos" style="margin:0;font-weight:500">I accept the terms and conditions and privacy policy</label></div>
-      <div class="full inl"><input type="checkbox" id="cons" data-noreq><label for="cons" data-noreq style="margin:0;font-weight:500">Arif School may count me in reports about who it reaches, without my name (optional)</label></div>
+      <div class="full" id="step1"><h1 class="regh">Join Arif School</h1><p class="mut" style="margin:0 0 20px;text-align:center">Choose how you want to start.</p><div class="rolecards"><label><input type="radio" name="role" value="Student" checked><span class="rci" aria-hidden="true">🎓</span><b>Student</b><span class="small mut">I want to learn</span></label><label><input type="radio" name="role" value="Instructor"><span class="rci" aria-hidden="true">🧑‍🏫</span><b>Instructor</b><span class="small mut">I want to teach</span></label></div><button type="button" class="btn pri big" id="toStep2" style="margin-top:18px;width:100%">Continue</button><button class="btn big" style="width:100%;margin-top:10px" type="button" data-toast="Google sign-in connects in the real build">Continue with Google</button><p class="small mut" style="margin:14px 0 0;text-align:center">Already have an account? <button type="button" class="lnk" id="regLogin">Log in</button></p></div>
+      <div class="full stepinfo"><span class="small mut" id="stepNo">Step 1 of 2</span><h2 class="regh2" id="stepH">Your details</h2><span class="small">Signing up as <b id="roleLbl">Student</b> · <button type="button" class="lnk" id="backStep">Change</button></span></div>
+      <div class="pA full ins-only"><label>Instructor type</label><div class="rolepick"><label><input type="radio" name="itype" value="Individual" checked>Individual</label><label><input type="radio" name="itype" value="Institution">Institution</label></div></div>
+      <div class="pA full ins-only"><label for="sch">School or organisation name</label><input id="sch" placeholder="Name of your school"></div>
+      <div class="pA"><label for="fn">First name</label><input id="fn" required autocomplete="given-name"></div>
+      <div class="pA"><label for="ln">Father's name</label><input id="ln" required></div>
+      <div class="pA"><label for="gn">Grandfather's name</label><input id="gn" required></div>
+      <div class="pA"><label for="dob">Date of birth</label><input id="dob" type="date" required></div>
+      <div class="pA"><label for="gen">Gender</label><select id="gen" required><option value="">Select</option><option>Male</option><option>Female</option></select></div>
+      <div class="pA"><label for="dis">Disability</label><select id="dis"><option>No</option><option>Yes</option></select></div>
+      <div class="pB"><label for="cc">Country code</label><select id="cc"><option>+251</option><option>+254</option><option>+1</option><option>+44</option><option>+971</option></select></div>
+      <div class="pB w2"><label for="ph">Phone number</label><input id="ph" type="tel" required inputmode="tel" placeholder="9X XXX XXXX"></div>
+      <div class="pB"><label for="ctry">Country</label><select id="ctry"></select></div>
+      <div class="pB"><label for="city">City</label><select id="city"></select></div>
+      <div class="pB"><label for="em">Email</label><input id="em" type="email" required autocomplete="email"></div>
+      <div class="pB w2"><label for="pw">Password</label><input id="pw" type="password" required autocomplete="new-password"><div class="pw"><i id="pwBar"></i></div><span class="small mut" id="pwTxt">8+ characters with upper and lower case, a number and a symbol</span></div>
+      <div class="pB full inl"><input type="checkbox" id="tos"><label for="tos" style="margin:0;font-weight:500">I accept the terms and conditions and privacy policy</label></div>
+      <div class="pB full inl"><input type="checkbox" id="cons" data-noreq><label for="cons" data-noreq style="margin:0;font-weight:500">Arif School may count me in reports about who it reaches, without my name (optional)</label></div>
       <div class="full err" id="regErr" role="alert"></div>
-      <div class="full"><button class="btn pri" style="width:100%">Create account</button></div>
+      <div class="full pA"><button type="button" class="btn pri big" id="toStepB" style="width:100%">Next</button></div><div class="full pB regnav"><button type="button" class="btn big" id="backA">Back</button><button class="btn pri big">Create account</button></div>
     </form>
   </div>
 </div></div></section>
+
+<!-- ABOUT -->
+<section data-view="about"><div class="wrap info">
+  <span class="eyebrow">About us</span>
+  <h1>Skills that pay, taught in your language</h1>
+  <p class="lead">Arif School is the online learning platform of Arifget, built in Addis Ababa. Ethiopian instructors and schools teach practical skills in Amharic, Afaan Oromoo and English, and learners pay with the methods they already use.</p>
+  <div class="infogrid">
+    <div class="box"><h3>Our mission</h3><p class="mut">Help young Ethiopians learn skills they can earn from, and help great teachers earn from what they know.</p></div>
+    <div class="box"><h3>For learners</h3><p class="mut">Short video courses and digital products, certificates for paid courses, and school communities where you can ask questions.</p></div>
+    <div class="box"><h3>For instructors</h3><p class="mut">Your own school page, your own prices and promo codes, and payouts to Telebirr, CBE Birr or M-Pesa.</p></div>
+  </div>
+  <div class="ctaband"><div><h2 style="margin:0">Ready to start?</h2><p class="mut" style="margin:4px 0 0">Join as a student or an instructor. It takes two minutes.</p></div><a class="btn pri big" href="#join">Create your account</a></div>
+</div></section>
+
+<!-- BLOG -->
+<section data-view="blog"><div class="wrap info">
+  <span class="eyebrow">Blog</span>
+  <h1>Tips for learning and teaching online</h1>
+  <div class="bloggrid" id="blogGrid"></div>
+  <p class="note">Posts on this page are sample content.</p>
+</div></section>
+
+<!-- CONTACT -->
+<section data-view="contact"><div class="wrap info">
+  <span class="eyebrow">Contact us</span>
+  <h1>We are here to help</h1>
+  <div class="contactgrid">
+    <div class="box citems">
+      <div><span class="cic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Address</b><br>Addis Ababa, Ethiopia</span></div>
+      <div><span class="cic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><b>Phone</b><br><a href="tel:+251935411030">+251935411030</a></span></div>
+      <div><span class="cic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><b>Email</b><br><a href="mailto:contact@arifget.com">contact@arifget.com</a></span></div>
+      <p class="small mut" style="margin:0">Already a student or instructor? Log in and use Contact support in your profile menu, and you get the answer in your notifications.</p>
+    </div>
+    <form class="box" id="ctForm" novalidate>
+      <h3 style="margin:0">Send us a message</h3>
+      <div><label for="ctN">Your name</label><input id="ctN" autocomplete="name"></div>
+      <div><label for="ctE">Email</label><input id="ctE" type="email" autocomplete="email"></div>
+      <div><label for="ctM">Message</label><textarea id="ctM" rows="5" maxlength="1000"></textarea></div>
+      <span class="err" id="ctErr" role="alert"></span>
+      <button class="btn pri big">Send message</button>
+    </form>
+  </div>
+</div></section>
 </main>
 
-<footer class="mini"><div class="wrap" id="foot"></div></footer>
+<footer class="site"><div class="wrap" id="foot"></div></footer>
 
 <div class="drawer" id="drawer"><div class="p">
   <div style="display:flex;justify-content:space-between;align-items:center"><h2>Your cart</h2><button class="btn sm" id="closeCart">Close</button></div>
