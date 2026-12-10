@@ -306,3 +306,29 @@ test("suspended student sees the reason when logging in", async ({ page }) => {
   await expect(page.locator("#mbox")).toContainText("Your account is suspended")
   await expect(page.locator("#mbox")).toContainText("Shared paid course videos publicly.")
 })
+
+test("certificate needs a rating with written feedback", async ({ page }) => {
+  await viewAs(page, "student")
+  await go(page, "#learn-3-0")
+  const n = await page.locator("#lside a.lsi[href^='#learn-3-']:not([href$='cert'])").count()
+  for (let k = 0; k < n; k++) {
+    await go(page, `#learn-3-${k}`)
+    const done = page.locator("#lDone")
+    if ((await done.count()) && /Mark as complete/.test((await done.textContent()) || "")) await done.click()
+    const qg = page.locator("#qgo")
+    if (await qg.count()) {
+      const q = Number(await qg.getAttribute("data-n"))
+      for (let i = 0; i < q; i++) await page.locator(`[name=q${i}][data-ok="1"]`).check()
+      await qg.click()
+    }
+  }
+  await go(page, "#learn-3-cert")
+  await expect(page.locator("#fbForm")).toHaveCount(1)
+  await page.locator('#fbForm [data-st="5"]').click()
+  await page.locator("#fbForm button.pri").click()
+  await expect(page.locator("#fbErr")).toContainText("feedback")
+  await page.locator("#fbT").fill("Clear lessons and good practice files.")
+  await page.locator("#fbForm button.pri").click()
+  await expect(page.locator("#fbForm")).toHaveCount(0)
+  await expect(page.locator("#lcert")).toContainText("Verify your ID")
+})
