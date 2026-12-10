@@ -566,5 +566,17 @@ test("bell opens a small pop-up; lessons and products use links, not files", asy
   await expect(page.locator("main")).toContainText("What is inside")
   await go(page, "#learn-9")
   await expect(page.locator("#pDl")).toHaveAttribute("href", /^https:\/\//)
+  await expect(page.locator(".lpl .rview")).toBeVisible()
   await expect(page.locator("#learnBox")).not.toContainText("Download")
+})
+
+test("lesson resources open inside the page with a new-tab option", async ({ page }) => {
+  await viewAs(page, "student")
+  await go(page, "#learn-1")
+  await page.locator("a", { hasText: "Resources" }).first().evaluate((a: HTMLElement) => a.click())
+  await page.locator("[data-rv]").first().click()
+  await expect(page.locator(".rvslot .rview")).toBeVisible()
+  await expect(page.locator(".rvslot .rview a[target=_blank]")).toBeVisible()
+  await page.locator("[data-rvx]").click()
+  await expect(page.locator(".rvslot .rview")).toHaveCount(0)
 })
