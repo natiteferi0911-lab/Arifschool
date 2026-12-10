@@ -302,7 +302,7 @@ function renderCourse(id){
   <p class="clead">${esc(DESC[c.id]||'')}</p>
   <div class="cmeta"><b class="star">${c.r}</b> ${stars(c.r)} <a href="#reviews" id="toRev">(${Math.round(c.n*.26).toLocaleString()} ratings)</a><span>${c.n.toLocaleString()} ${k?'buyers':'students'}</span></div>
   <div class="cmeta mut"><span>By <a href="#school">${esc(c.inst)}</a>${vb(c.inst)}</span><span>${c.lang}</span><span>${c.lvl}</span><span>Updated Nov 2026</span></div>
-  <div class="mbuy">${bStatsH}${buyBtns}${earnBox}${affBtn}${bSchoolH}</div>
+  <div class="mbuy">${bStatsH}${buyBtns}${earnBox}${bSchoolH}${affBtn}</div>
   <section class="csec"><h2>${k?'This product includes':'This course includes'}</h2><div class="incl">${inc.map(x=>`<div><i>${ICO[x[0]]}</i>${x[1]}</div>`).join('')}</div></section>
   <section class="csec"><h2>${k?'What you get':'What you will learn'}</h2><ul class="learn">${learn.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></section>
   ${k?(()=>{const F=FILES[c.id]||[['Files','—']];return `<section class="csec"><div class="curhd"><h2>Files included</h2></div><p class="cursum"><b>${F.length} files</b> · <b>${esc(c.files)}</b> · download after you get it</p>${open?'':'<p class="small mut" style="margin:-6px 0 12px">Files with a lock unlock after you get this product. The preview images above are free to view.</p>'}<details class="sec" open><summary><span>Contents</span><span class="small mut nw">${F.length} files</span></summary><div>${F.map(f=>`<div class="li ${open?'open':''}" data-toast="${open?'Download opens from the instructor\'s Google Drive link':'Get this product to download its files'}"><span class="lt">${open?'':`<i class="lk">${LOCK}</i>`}<i>${ICO.r}</i>${esc(f[0])}</span><span class="mut small nw">${esc(f[1])}</span></div>`).join('')}</div></details></section>`})():''}
@@ -327,8 +327,8 @@ function renderCourse(id){
   ${bStatsH}
   ${buyBtns}
   ${earnBox}
-  ${affBtn}
   ${bSchoolH}
+  ${affBtn}
 
   <p class="note" style="margin:0">No change-of-mind refunds. Check the ${k?'description':'preview and curriculum'} before buying.</p></div></div></aside>`;
   $$('[data-buy]').forEach(b=>b.onclick=()=>{const go=()=>{if(enr().includes(c.id)){renderCourse(c.id);return}

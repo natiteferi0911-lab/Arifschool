@@ -536,3 +536,14 @@ test("school community: course channels only when enrolled, polls only for the i
   await page.locator("#plGo").click()
   await expect(page.locator(".poll").first()).toContainText("Premiere")
 })
+
+test("course card: earn box, then community, then share", async ({ page }) => {
+  await go(page, "#course-1")
+  const order = await page.locator("aside .bcard").first().evaluate((el) => {
+    const pos = (q: string) => { const n = el.querySelector(q); return n ? [...el.querySelectorAll("*")].indexOf(n) : -1 }
+    return [pos(".earn, .ebox, [class*=earn]"), pos(".bschool, [class*=bsch]"), pos(".shr")]
+  })
+  expect(order[0]).toBeGreaterThan(-1)
+  expect(order[0]).toBeLessThan(order[1])
+  expect(order[1]).toBeLessThan(order[2])
+})
