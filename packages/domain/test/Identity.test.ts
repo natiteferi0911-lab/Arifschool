@@ -12,7 +12,7 @@ describe("identity", () => {
   it("limits moderators to their pages", () => {
     expect(canOpen(staffRoles.Moderator, "approvals")).toBe(true)
     expect(canOpen(staffRoles.Moderator, "finance")).toBe(false)
-    expect(staffRoles["Super Admin"]).toHaveLength(13)
+    expect(staffRoles["Super Admin"]).toHaveLength(17)
   })
   it("needs a verified ID to withdraw", () => {
     expect(canWithdraw("verified")).toBe(true)
