@@ -876,3 +876,5 @@ footer.site .wrap{grid-template-columns:minmax(0,1fr)!important}
 .rview iframe{display:block;width:100%;height:min(72vh,640px);border:0;background:#fff}
 .rvdemo{display:grid;gap:6px;place-content:center;text-align:center;min-height:320px;padding:24px;background:repeating-linear-gradient(0deg,var(--soft),var(--soft) 22px,var(--card) 22px,var(--card) 44px)}
 @media (max-width:560px){.rview iframe{height:65vh}}
+.astep{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.anum{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gs);color:var(--g);font-weight:800;display:grid;place-items:center;font-size:14px}

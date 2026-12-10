@@ -580,3 +580,18 @@ test("lesson resources open inside the page with a new-tab option", async ({ pag
   await page.locator("[data-rvx]").click()
   await expect(page.locator(".rvslot .rview")).toHaveCount(0)
 })
+
+test("assignment shows the brief, the instructor's files, then a link to submit", async ({ page }) => {
+  await viewAs(page, "student")
+  await go(page, "#learn-1")
+  await page.locator("a", { hasText: "Assignment" }).first().evaluate((a: HTMLElement) => a.click())
+  const card = page.locator(".lcard", { hasText: "Submit your work" })
+  await expect(card).toContainText("What to do")
+  await expect(card).toContainText("Assignment files from your instructor")
+  await card.locator("[data-rv]").first().click()
+  await expect(card.locator(".rvslot .rview")).toBeVisible()
+  await expect(page.locator("#afile")).toHaveCount(0)
+  await page.locator("#alink").fill("https://drive.google.com/file/d/abc123/view")
+  await page.locator("#ago").click()
+  await expect(page.locator("#aerr")).toHaveText("")
+})
