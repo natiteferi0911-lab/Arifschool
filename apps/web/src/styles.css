@@ -1033,3 +1033,9 @@ footer.site .wrap{grid-template-columns:minmax(0,1fr)!important}
 .spm{position:absolute;left:0;right:0;bottom:calc(100% + 4px);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px;display:grid;gap:2px;z-index:20}
 .spm[hidden]{display:none}
 @media(max-width:900px){.sidei .sprof{display:contents}.sidei .spb{display:none}.sidei .spm,.sidei .spm[hidden]{display:contents;position:static}.sidei .sic{display:none}}
+
+.ibt{display:flex;align-items:center;gap:8px}.ibt .sic{opacity:.8}
+.inyi .sic{width:20px;height:20px;opacity:.85}
+.inyi.g .sic{opacity:1}
+.nic .sic{width:18px;height:18px;opacity:.8}
+.nic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);flex:none}
