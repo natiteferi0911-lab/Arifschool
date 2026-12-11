@@ -912,3 +912,13 @@ test("instructor can edit a membership from the school page and the membership p
   await page.locator("#mfGo").click()
   await expect(page.locator("#memBox .mprice")).toContainText("ETB 250")
 })
+
+test("pen icon on the instructor's membership card opens the edit form", async ({ page }) => {
+  await viewAs(page, "instructor")
+  await go(page, "#instructor-memberships")
+  await page.locator(".mcw .mpen").first().click()
+  await expect(page.locator("#mfR")).toBeVisible()
+  await page.locator("#mfR").fill("320")
+  await page.locator("#mfGo").click()
+  await expect(page.locator("#insSec .mcard").first()).toContainText("ETB 320")
+})

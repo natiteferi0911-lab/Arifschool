@@ -1130,3 +1130,8 @@ footer.site .wrap{grid-template-columns:minmax(0,1fr)!important}
 .mtw{display:grid;gap:8px}
 .mtown,.mobt{display:flex;gap:8px;flex-wrap:wrap}
 .mownb{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:10px 14px;border-radius:12px;background:var(--gs)}
+
+.mcw{position:relative}
+.mcw .mcard{padding-right:56px;width:100%}
+.mpen{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.mpen:hover{border-color:var(--g);color:var(--g)}
