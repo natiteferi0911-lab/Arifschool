@@ -1125,3 +1125,4 @@ footer.site .wrap{grid-template-columns:minmax(0,1fr)!important}
 .mfpr>div{display:grid;gap:4px}
 .mclose{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 @media(max-width:600px){.mfpr{grid-template-columns:1fr}}
+.mpendb{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
