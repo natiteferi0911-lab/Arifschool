@@ -1100,3 +1100,9 @@ footer.site .wrap{grid-template-columns:minmax(0,1fr)!important}
 .mses{display:grid;gap:8px}
 .mse{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
 .rform[hidden]{display:none}
+
+.mhist{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.mhist summary{cursor:pointer;font-weight:600}
+.mhr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 0;border-top:1px solid var(--line)}
+.mhr .mut{grid-column:1/-1}
+.iny{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
