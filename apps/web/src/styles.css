@@ -1120,3 +1120,8 @@ footer.site .wrap{grid-template-columns:minmax(0,1fr)!important}
 .mrbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
 @media(max-width:800px){.mradd{grid-template-columns:1fr}.mrr{grid-template-columns:auto minmax(0,1fr)}.mrr>.nw{grid-column:1/-1}}
 .mrv{display:grid;gap:14px}
+
+.mfpr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mfpr>div{display:grid;gap:4px}
+.mclose{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+@media(max-width:600px){.mfpr{grid-template-columns:1fr}}
