@@ -1106,3 +1106,17 @@ footer.site .wrap{grid-template-columns:minmax(0,1fr)!important}
 .mhr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 0;border-top:1px solid var(--line)}
 .mhr .mut{grid-column:1/-1}
 .iny{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+
+.mtabs{margin:4px 0 0}
+.mres{display:grid;gap:14px}
+.mradd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) 150px auto;gap:10px;align-items:end}
+.mradd .err,.mradd .mrnote{grid-column:1/-1}
+.mrv .rlist{display:none}
+.mrl{display:grid;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.mrr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.mrr:first-child{border-top:0}
+.mri{width:36px;height:36px;border-radius:10px;background:var(--soft);display:grid;place-items:center}
+.mteaser{display:grid;gap:4px;margin-top:12px;padding:12px;border:1px dashed var(--line);border-radius:10px}
+.mrbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+@media(max-width:800px){.mradd{grid-template-columns:1fr}.mrr{grid-template-columns:auto minmax(0,1fr)}.mrr>.nw{grid-column:1/-1}}
+.mrv{display:grid;gap:14px}
