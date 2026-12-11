@@ -56,7 +56,7 @@ export const shell = `
 <section data-view="learn"><div class="band"><div class="wrap" id="learnBox"></div></div></section>
 <section data-view="school">
   <div class="stabs"><div class="wrap" id="stabs">
-    <button class="on" data-t="community">Community</button><button data-t="classroom">Classroom</button><button data-t="calendar">Calendar</button><button data-t="members">Members</button><button data-t="leaderboard">Leaderboard</button><button data-t="about">About</button>
+    <button class="on" data-t="community">Community</button><button data-t="classroom">Classroom</button><button data-t="calendar">Calendar</button><button data-t="membership">Membership</button><button data-t="leaderboard">Leaderboard</button><button data-t="about">About</button>
   </div></div>
   <div class="band"><div class="wrap" id="schoolBody"></div></div>
 </section>
