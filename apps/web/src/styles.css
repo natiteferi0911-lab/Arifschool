@@ -1126,3 +1126,7 @@ footer.site .wrap{grid-template-columns:minmax(0,1fr)!important}
 .mclose{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 @media(max-width:600px){.mfpr{grid-template-columns:1fr}}
 .mpendb{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+.mtw{display:grid;gap:8px}
+.mtown,.mobt{display:flex;gap:8px;flex-wrap:wrap}
+.mownb{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:10px 14px;border-radius:12px;background:var(--gs)}
