@@ -75,7 +75,7 @@ export const shell = `
 </div></div></section>
 
 <!-- ADMIN -->
-<section data-view="admin"><div class="band"><div class="wrap dash"><nav class="side" id="admSide"></nav><div id="admMain" style="display:grid;gap:20px;min-width:0"></div></div></div></section>
+<section data-view="admin"><div class="band"><div class="wrap dash"><nav class="side sidei" id="admSide"></nav><div id="admMain" style="display:grid;gap:20px;min-width:0"></div></div></div></section>
 
 <!-- PRICING -->
 <section data-view="pricing"><div class="band"><div class="wrap">
