@@ -1466,3 +1466,39 @@ input.sw:checked{background:var(--g)}input.sw:checked::after{left:21px}
 .aidh>div{flex:1;min-width:0}
 .aidi{width:36px;height:36px;border-radius:10px;background:var(--soft);display:grid;place-items:center}
 .aidp{margin:0;color:var(--mut);white-space:pre-line}
+
+/* pricing v2 */
+.prh{text-align:center;max-width:680px;margin:0 auto 28px}
+.prh h1{margin:8px 0}
+.prh p{margin:0 auto}
+.prk{display:inline-block;font-size:13px;font-weight:700;color:var(--g);background:color-mix(in srgb,var(--g) 12%,transparent);padding:4px 12px;border-radius:999px}
+.prcur{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.plans2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:880px;margin:0 auto}
+.plan2{border:1px solid var(--line);border-radius:20px;padding:28px;background:var(--card);display:flex;flex-direction:column;gap:14px}
+.plan2.cur{border:2px solid var(--g)}
+.plan2.pro{background:linear-gradient(160deg,#0f2f22,#0a0a0a 70%);color:#fff;border-color:#0f2f22}
+.plan2.pro.cur{border-color:var(--acc)}
+.plh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.plh h3{margin:0;font-size:20px}
+.plb{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--g) 15%,transparent);color:var(--g)}
+.pro .plb{background:rgba(255,255,255,.14);color:#fff}
+.pro .plb.hot{background:var(--acc);color:#0a0a0a}
+.plp{display:flex;align-items:flex-end;gap:8px}
+.plp b{font:800 48px/1 "Plus Jakarta Sans",sans-serif}
+.plp span{font-size:13px;line-height:1.2;opacity:.75;padding-bottom:4px}
+.plsub{margin:0;font-size:14px}
+.pro .plsub{opacity:.8}
+.plbtn{width:100%}
+.plan2 .plbtn:disabled{opacity:1;background:transparent;border:1px solid currentColor;color:inherit;cursor:default}
+.plf{list-style:none;padding:14px 0 0;margin:0;border-top:1px solid var(--line);display:grid;gap:10px}
+.pro .plf{border-top-color:rgba(255,255,255,.15)}
+.plf li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.plf svg{flex:0 0 18px;color:var(--g);margin-top:2px}
+.pro .plf svg{color:var(--acc)}
+.prsave{max-width:880px;margin:24px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.prsv{display:grid;gap:6px}
+.prct{text-align:center;margin:40px 0 14px}
+.prtbl{max-width:880px;margin:0 auto}
+.prtbl table{width:100%}
+.prtbl th:not(:first-child),.prtbl td:not(:first-child){text-align:center;width:28%}
+@media(max-width:700px){.plans2,.prsave{grid-template-columns:minmax(0,1fr)}.plan2{padding:22px}}
