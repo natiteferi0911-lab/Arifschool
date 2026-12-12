@@ -1177,3 +1177,45 @@ input.sw:checked{background:var(--g)}input.sw:checked::after{left:21px}
 .acrt{width:96px;height:56px;border-radius:10px;overflow:hidden;display:block}.acrt>*{width:100%;height:100%}
 .acri{display:grid;gap:4px}.acri .late{color:#b91c1c;font-weight:600}
 @media(max-width:700px){.acrc{grid-template-columns:64px 1fr}.acrt{width:64px;height:40px}.acrc>.btn{grid-column:1/-1;justify-self:start}}
+
+.ctabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:4px 0 12px;overflow-x:auto}
+.ctabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap}
+.ctabs button span{display:inline-block;min-width:20px;padding:1px 7px;border-radius:99px;background:var(--soft,#f1f5f9);font-size:12px;margin-left:4px;color:var(--mut)}
+.ctabs button.on{color:var(--g);border-bottom-color:var(--g)}.ctabs button.on span{background:color-mix(in srgb,var(--g) 14%,transparent);color:var(--g)}
+.ctf{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.ctf input{flex:1;min-width:180px}.ctf select{width:auto}
+.ctbox{padding:0;overflow:hidden}.ctscroll{overflow-x:auto}
+.ctab2{width:100%;border-collapse:collapse}
+.ctab2 th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:600;text-align:left;padding:12px 10px;white-space:nowrap;border-bottom:1px solid var(--line);background:var(--soft,#f8fafc)}
+.ctab2 th:first-child{border-top-left-radius:inherit}.ctab2 th:last-child{border-top-right-radius:inherit}
+.ctab2 td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ctab2 tbody tr:last-child td{border-bottom:0}.ctab2 tbody tr:hover{background:color-mix(in srgb,var(--g) 4%,transparent)}
+.ctab2 .n{text-align:right;white-space:nowrap}
+.ctab2 th:first-child,.ctab2 td:first-child{padding-left:16px}.ctab2 th:last-child,.ctab2 td:last-child{padding-right:16px}
+.ctab2 .ctrw{display:flex;flex-wrap:nowrap;gap:12px;align-items:flex-start;min-width:230px;border:0;padding:0;margin:0}
+.ctt{flex:0 0 72px;width:72px;height:42px;border-radius:8px;overflow:hidden;display:block}.ctt>*{width:100%;height:100%}
+.cti{display:grid;gap:5px;min-width:0}.cti>b{line-height:1.3}
+.ctm{display:flex;gap:6px;flex-wrap:wrap}.tag.qn{background:#fef3c7;color:#92400e;text-decoration:none}
+.ctprog{display:flex;gap:8px;align-items:center}.ctprog .bar{width:110px}
+.rno{color:#b91c1c}.cti details.hist{margin:0}
+.ctab{display:flex;gap:6px;align-items:center;justify-content:flex-end}
+.ctab2 .cta{width:1%;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rmenu{position:relative}
+.rmenu summary{list-style:none;cursor:pointer;width:34px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;font-weight:700;font-size:18px;line-height:1;background:var(--card,#fff)}
+.rmenu summary::-webkit-details-marker{display:none}.rmenu[open] summary{border-color:var(--g)}
+.rmp{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:190px;background:var(--card,#fff);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(15,23,42,.14);padding:6px;display:grid}
+.rmp a,.rmp button{display:block;text-align:left;padding:9px 10px;border-radius:7px;font:inherit;font-size:14px;color:inherit;text-decoration:none;background:none;border:0;cursor:pointer}
+.rmp a:hover,.rmp button:hover{background:var(--soft,#f1f5f9)}.rmp .dg{color:#b91c1c}
+@media(max-width:760px){
+ .ctab2 thead{display:none}.ctab2,.ctab2 tbody{display:block}
+ .ctab2 tr.ctr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:14px;border-bottom:1px solid var(--line)}
+ .ctab2 tbody tr:last-child{border-bottom:0}
+ .ctab2 td{display:flex;flex-direction:column;gap:2px;padding:0;border:0;text-align:left!important}
+ .ctab2 td[data-l]:not([data-l=""])::before{content:attr(data-l);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+ .ctab2 .ctcell,.ctab2 .cta{grid-column:1/-1}.ctab2 .ctrw{min-width:0}
+ .ctscroll{overflow:visible}
+ .ctab2 .cta{width:auto}.ctab{justify-content:flex-start}
+ .ctt{flex-basis:72px;width:72px;height:42px}
+}
+.ctab2 .ctt .thumb{position:static;display:block;width:72px;height:42px;min-height:0;aspect-ratio:auto;opacity:1;filter:none;border-radius:8px;grid-row:auto}
+@media(max-width:760px){.ctab2 td{align-items:flex-start}.ctab2 .ctt .thumb{width:72px;height:42px}}
