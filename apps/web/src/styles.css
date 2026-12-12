@@ -1308,3 +1308,44 @@ input.sw:checked{background:var(--g)}input.sw:checked::after{left:21px}
 [data-view="student"] .cgrid>.card>.in>:last-child:not(:first-child){margin-top:auto}
 [data-view="student"] .cgrid>.card>.in>.small+:last-child{margin-top:auto}
 [data-view="student"] input[type=checkbox],[data-view="student"] input[type=radio],[data-view="instructor"] input[type=checkbox],[data-view="instructor"] input[type=radio]{accent-color:var(--g)}
+/* ===== Admin design pass: same scale and calm colour as instructor and student ===== */
+[data-view="admin"]{--sp3:12px;--sp4:16px;--gt:color-mix(in srgb,var(--g) 10%,var(--card));--gb:color-mix(in srgb,var(--g) 30%,var(--line))}
+#admSide .sgl{font-size:11px;font-weight:700;line-height:1.2;letter-spacing:.06em}
+[data-view="admin"] #admMain{gap:var(--sp4)!important}
+[data-view="admin"] #admMain>*{margin-top:0!important;margin-bottom:0!important}
+[data-view="admin"] .box{padding:20px;border-radius:14px}
+[data-view="admin"] .box h3,[data-view="admin"] .secthd h3{font-family:inherit;font-weight:700;letter-spacing:0;font-size:17px;line-height:1.3;margin:0 0 4px}
+[data-view="admin"] .secthd{align-items:center}
+[data-view="admin"] .kpi{border-radius:14px;padding:16px}
+[data-view="admin"] .kpi.g{background:var(--gt);color:var(--ink);border-color:var(--gb)}
+[data-view="admin"] .kpi.g .small,[data-view="admin"] .kpi.g span{color:var(--gd)}
+[data-view="admin"] .kpi.g b{color:var(--ink)}
+/* to-do cards: white, the colour lives in the icon and number only */
+[data-view="admin"] .tcard.hot{background:var(--card);border-color:var(--line)}
+[data-view="admin"] .tcard.hot:hover{border-color:color-mix(in srgb,#ef4444 40%,var(--line))}
+[data-view="admin"] .tcard.hot b{color:light-dark(#b91c1c,#fca5a5)}
+/* alerts: one list with dividers instead of many boxes */
+[data-view="admin"] .alr{border:0;border-top:1px solid var(--line);border-radius:0;padding:11px 4px}
+[data-view="admin"] .alr:first-of-type{border-top:0}
+[data-view="admin"] .alr:hover{background:var(--soft)}
+/* charts: softer bars */
+[data-view="admin"] .vchart .vc i{background:color-mix(in srgb,var(--g) 70%,var(--card));border-radius:6px 6px 0 0;max-width:34px;margin:0 auto}
+[data-view="admin"] .vchart .vc:hover i,[data-view="admin"] .vchart .vc:focus i{background:var(--g)}
+/* tables sit in a white card, quiet header, links without underline */
+[data-view="admin"] #admMain .scroll{background:var(--card);border:1px solid var(--line);border-radius:14px}
+[data-view="admin"] #admMain .box .scroll{border:0;border-radius:0;background:none}
+[data-view="admin"] #admMain table th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:600}
+[data-view="admin"] #admMain table td{vertical-align:middle}
+[data-view="admin"] #admMain table th,[data-view="admin"] #admMain table td{padding-left:10px;padding-right:10px}
+[data-view="admin"] #admMain table tr:last-child td{border-bottom:0}
+[data-view="admin"] #admMain td a:not(.btn),[data-view="admin"] #admMain .box li a:not(.btn),[data-view="admin"] #admMain .lv a:not(.btn){color:inherit;text-decoration:none;font-weight:600}
+[data-view="admin"] #admMain td a:not(.btn):hover,[data-view="admin"] #admMain .box a:not(.btn):hover{color:var(--gd);text-decoration:underline}
+[data-view="admin"] #admMain td .btn.dang{color:var(--mut);border-color:var(--line);background:transparent}
+[data-view="admin"] #admMain td .btn.dang:hover{color:light-dark(#b91c1c,#fca5a5);border-color:color-mix(in srgb,#ef4444 45%,var(--line))}
+[data-view="admin"] .swr .small{font-weight:400}
+[data-view="admin"] input[type=checkbox],[data-view="admin"] input[type=radio]{accent-color:var(--g)}
+[data-view="admin"] .err:empty{display:none}
+[data-view="admin"] #admMain .scroll{background:linear-gradient(to right,var(--card) 30%,transparent) left/40px 100% no-repeat local,linear-gradient(to left,var(--card) 30%,transparent) right/40px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,rgba(15,23,42,.16),transparent) right/16px 100% no-repeat scroll,var(--card)}
+[data-view="admin"] #admMain .scroll table{background:transparent}
+[data-view="admin"] #admMain .scroll:has(table) tr>:first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:1px 0 0 var(--line)}
+[data-view="admin"] #admMain .scroll:has(table) thead tr>:first-child{z-index:2}
