@@ -1219,3 +1219,57 @@ input.sw:checked{background:var(--g)}input.sw:checked::after{left:21px}
 }
 .ctab2 .ctt .thumb{position:static;display:block;width:72px;height:42px;min-height:0;aspect-ratio:auto;opacity:1;filter:none;border-radius:8px;grid-row:auto}
 @media(max-width:760px){.ctab2 td{align-items:flex-start}.ctab2 .ctt .thumb{width:72px;height:42px}}
+
+/* ===== Instructor design pass: one spacing scale (4/8/12/16/24), aligned edges, calmer colour ===== */
+[data-view="instructor"]{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--gt:color-mix(in srgb,var(--g) 10%,var(--card));--gb:color-mix(in srgb,var(--g) 30%,var(--line))}
+/* page rhythm: every block 16px apart, sections in boxes have the same padding */
+[data-view="instructor"] .box,[data-view="instructor"] .ibox{padding:20px;border-radius:14px}
+[data-view="instructor"] .box h3,[data-view="instructor"] .secthd h3{font-size:17px;line-height:1.3;margin:0 0 var(--sp1)}
+[data-view="instructor"] .box>h3+p.small{margin:0 0 var(--sp3)}
+[data-view="instructor"] .secthd{align-items:center;margin-bottom:var(--sp3)}
+/* KPI tiles: one calm style; the highlighted tile is a soft green tint, not a solid block */
+[data-view="instructor"] .kpi{border-radius:14px;padding:16px;display:grid;gap:2px;align-content:start}
+[data-view="instructor"] .kpi b{font-size:clamp(20px,2vw,26px);line-height:1.2;margin:2px 0}
+[data-view="instructor"] .kpi.g{background:var(--gt);color:var(--ink);border-color:var(--gb)}
+[data-view="instructor"] .kpi.g .small{color:var(--gd)}
+[data-view="instructor"] .kpis.kpa{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1100px){[data-view="instructor"] .kpis.kpa{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){[data-view="instructor"] .kpis.kpa{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* tables: same quiet header everywhere, rows vertically centred */
+[data-view="instructor"] #insSec table th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:600;white-space:nowrap}
+[data-view="instructor"] #insSec table td{vertical-align:middle}
+/* destructive row actions are quiet until hovered */
+[data-view="instructor"] #insSec td .btn.dang{color:var(--mut);border-color:var(--line);background:transparent}
+[data-view="instructor"] #insSec td .btn.dang:hover,[data-view="instructor"] #insSec td .btn.dang:focus-visible{color:light-dark(#b91c1c,#fca5a5);border-color:color-mix(in srgb,#ef4444 45%,var(--line));background:color-mix(in srgb,#ef4444 6%,transparent)}
+/* simple list rows (share links, affiliate %): label and control on one centred line */
+[data-view="instructor"] #insSec .lv{align-items:center;gap:var(--sp3);padding:10px 0;border-top:1px solid var(--line)}
+[data-view="instructor"] #insSec .box>p.small+.lv{border-top:0}
+/* switch rows: description is regular weight */
+[data-view="instructor"] .swr .small,[data-view="instructor"] .mclose .small{font-weight:400}
+[data-view="instructor"] .mclose,[data-view="instructor"] .mrbar{padding:14px 20px;background:var(--card);border-radius:14px;margin-top:var(--sp4)}
+/* dashboard */
+[data-view="instructor"] .ipb{padding:7px 14px;font-size:13px}
+[data-view="instructor"] .ipb.on{background:var(--gt);color:var(--gd);border-color:var(--gb)}
+[data-view="instructor"] .inyc{align-items:flex-start}
+[data-view="instructor"] .inya{position:static;display:inline-block;margin-top:4px;padding:1px 8px;border-radius:99px;background:#fef3c7;color:#92400E;font-size:11px;font-weight:600;width:max-content}
+[data-view="instructor"] .ichb{gap:6px}
+[data-view="instructor"] .ichb span{justify-content:center}
+[data-view="instructor"] .ichb i{max-width:22px;background:color-mix(in srgb,var(--g) 70%,var(--card));border-radius:5px 5px 0 0}
+[data-view="instructor"] .ichb span:hover i{background:var(--g);opacity:1}
+[data-view="instructor"] .ich{grid-template-rows:200px auto}
+[data-view="instructor"] .itile.on{box-shadow:none;background:var(--gt);border-color:var(--gb)}
+/* reviews list */
+.rvl{display:grid}
+.rvr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--sp3,12px);padding:12px 0;border-top:1px solid var(--line)}
+.rvr p{margin:0 0 2px}
+@media(max-width:600px){.rvr{grid-template-columns:minmax(0,1fr);gap:4px}}
+[data-view="instructor"] #insSec{gap:var(--sp4)!important}
+[data-view="instructor"] #insSec>*{margin-top:0!important;margin-bottom:0!important}
+[data-view="instructor"] #insSec .mclose,[data-view="instructor"] #insSec .mrbar{margin:0}
+[data-view="instructor"] #insSec .box:has(>table),[data-view="instructor"] #insSec section:has(>table){overflow-x:auto}
+[data-view="instructor"] #insSec table.atb th,[data-view="instructor"] #insSec table.atb td{padding-left:8px;padding-right:8px}
+[data-view="instructor"] #insSec table.atb th{white-space:normal}
+[data-view="instructor"] #insSec .box h3,[data-view="instructor"] #insSec .secthd h3{font-family:inherit;font-weight:700;letter-spacing:0}
+[data-view="instructor"] .wcur{border:0;background:none;padding:0}
+[data-view="instructor"] .wcur button.on{background:var(--gt);color:var(--gd);border:1px solid var(--gb);box-shadow:none;font-size:13px;padding:6px 12px;border-radius:99px;opacity:1}
+[data-view="instructor"] .err:empty{display:none}
