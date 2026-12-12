@@ -1365,3 +1365,11 @@ input.sw:checked{background:var(--g)}input.sw:checked::after{left:21px}
 .mfbp img{width:100%;height:100%;object-fit:cover;display:block}
 .mgrid.mown{grid-template-columns:minmax(0,1fr)}
 .mgrid.mown .mcover{aspect-ratio:auto;height:clamp(180px,26vw,300px)}
+
+.askb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mpF,#composer{flex-wrap:wrap}
+#mpF .btn,#composer .btn{flex:0 0 auto;white-space:nowrap}
+#mpF select,#composer select{flex:0 0 auto;width:auto;max-width:190px}
+#mpF input,#composer input{flex:1 1 220px;min-width:0}
+.box>.ev:first-child{border-top:0}
+.mprice{display:flex;align-items:baseline;gap:6px}
