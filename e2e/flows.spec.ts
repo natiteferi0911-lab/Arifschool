@@ -706,9 +706,9 @@ test("terms and privacy pages; email and data switches in settings", async ({ pa
   await expect(page.locator("#s-cons")).toBeChecked({ checked: !was })
 })
 
-test("memberships: create, approve, join by paying, members see posts, owner manages", async ({ page }) => {
+test("mentorships: create, approve, join by paying, members see posts, owner manages", async ({ page }) => {
   await viewAs(page, "instructor")
-  await go(page, "#instructor-memberships")
+  await go(page, "#instructor-mentorships")
   await expect(page.locator("#insSec")).toContainText("Creative Academy Inner Circle")
   await expect(page.locator("#insSec .mdet")).toContainText("Paused (not paid)")
   await page.locator("#mNew").click()
@@ -723,12 +723,12 @@ test("memberships: create, approve, join by paying, members see posts, owner man
   await expect(page.locator("#insSec")).toContainText("Freelance Mastermind")
   await viewAs(page, "admin")
   await go(page, "#admin-approvals")
-  await expect(page.locator("#admMain")).toContainText("Memberships waiting for review · 1")
+  await expect(page.locator("#admMain")).toContainText("Mentorships waiting for review · 1")
   await page.locator("[data-mapr]").first().evaluate((b: HTMLElement) => b.click())
-  await expect(page.locator("#admMain")).toContainText("Memberships waiting for review · 0")
+  await expect(page.locator("#admMain")).toContainText("Mentorships waiting for review · 0")
   await viewAs(page, "student")
   await go(page, "#school")
-  await page.locator('#stabs [data-t="membership"]').click()
+  await page.locator('#stabs [data-t="mentorship"]').click()
   await expect(page.locator("#schoolBody")).toContainText("Creative Academy Inner Circle")
   await page.locator("#schoolBody .mtc").first().click()
   await expect(page.locator("#memBox")).toContainText("What members get")
@@ -749,19 +749,19 @@ test("memberships: create, approve, join by paying, members see posts, owner man
   await page.locator('[data-mfc="All"]').click()
   await expect(page.locator("#memBox .feedp").first()).toContainText("Instructor")
   await go(page, "#student-courses")
-  await page.locator('[data-cf="Memberships"]').click()
+  await page.locator('[data-cf="Mentorships"]').click()
   await expect(page.locator("#stuMain")).toContainText("Creative Academy Inner Circle")
   await viewAs(page, "instructor")
   await page.locator("#bellBtn").click()
   await expect(page.locator("#npop")).toContainText("New member")
   await page.keyboard.press("Escape")
-  await go(page, "#instructor-memberships")
+  await go(page, "#instructor-mentorships")
   await page.locator('[data-msel="1"]').click()
   await expect(page.locator("#insSec .mdet")).toContainText("Hana Tesfaye")
   await page.locator("#mRem").evaluate((b: HTMLElement) => b.click())
 })
 
-test("calendar: instructor schedules for a membership; only paid members see it; admin sees memberships", async ({ page }) => {
+test("calendar: instructor schedules for a mentorship; only paid members see it; admin sees mentorships", async ({ page }) => {
   await viewAs(page, "instructor")
   await go(page, "#school")
   await page.locator('#stabs [data-t="calendar"]').click()
@@ -790,7 +790,7 @@ test("calendar: instructor schedules for a membership; only paid members see it;
   await expect(page.locator("#admMain")).toContainText("Paying members")
 })
 
-test("memberships cross-check: finance, profile, moderation, notices, payment history", async ({ page }) => {
+test("mentorships cross-check: finance, profile, moderation, notices, payment history", async ({ page }) => {
   page.on("dialog", (d) => d.accept())
   await viewAs(page, "student")
   await go(page, "#member-1")
@@ -807,7 +807,7 @@ test("memberships cross-check: finance, profile, moderation, notices, payment hi
   await expect(page.locator("#npop")).toContainText("New question in Creative Academy Inner Circle")
   await page.keyboard.press("Escape")
   await go(page, "#instructor")
-  await expect(page.locator("#insOv")).toContainText("Membership renewals")
+  await expect(page.locator("#insOv")).toContainText("Mentorship renewals")
   await go(page, "#member-1")
   await expect(page.locator("#memBox [data-mdel]").first()).toBeVisible()
   await viewAs(page, "admin")
@@ -822,7 +822,7 @@ test("memberships cross-check: finance, profile, moderation, notices, payment hi
   await expect(page.locator("#admMain")).toContainText("removed a post by Hana Tesfaye")
 })
 
-test("membership resources: members-only, instructor adds a link, members notified", async ({ page }) => {
+test("mentorship resources: members-only, instructor adds a link, members notified", async ({ page }) => {
   await viewAs(page, "student")
   await go(page, "#member-1")
   await expect(page.locator("#memBox .mteaser")).toContainText("4 members-only resources")
@@ -836,7 +836,7 @@ test("membership resources: members-only, instructor adds a link, members notifi
   await page.locator('#memBox .mrl [data-rv]').nth(1).click()
   await expect(page.locator("#memBox .rvslot")).toContainText("Colour grading LUT pack")
   await viewAs(page, "instructor")
-  await go(page, "#instructor-memberships")
+  await go(page, "#instructor-mentorships")
   await page.locator("[data-mres]").first().click()
   await expect(page.locator("#mrF")).toBeVisible()
   await page.locator("#mrT").fill("Recording: Live Q&A, 13 December")
@@ -852,9 +852,9 @@ test("membership resources: members-only, instructor adds a link, members notifi
   await expect(page.locator("#npop")).toContainText("New resource in Creative Academy Inner Circle")
 })
 
-test("memberships instructor side: USD price, live edit stays live, close to new members, earnings row", async ({ page }) => {
+test("mentorships instructor side: USD price, live edit stays live, close to new members, earnings row", async ({ page }) => {
   await viewAs(page, "instructor")
-  await go(page, "#instructor-memberships")
+  await go(page, "#instructor-mentorships")
   await expect(page.locator("#insSec .mdet")).toContainText("(Destta Pay)")
   await page.locator("#mEdit").click()
   await page.locator("#mfR").fill("350")
@@ -875,7 +875,7 @@ test("memberships instructor side: USD price, live edit stays live, close to new
   await expect(page.locator("#admMain")).toContainText("Creative Academy Inner Circle Plus")
   await page.locator("[data-mapr]").first().evaluate((b: HTMLElement) => b.click())
   await viewAs(page, "instructor")
-  await go(page, "#instructor-memberships")
+  await go(page, "#instructor-mentorships")
   await page.locator("#mEdit").click()
   await page.locator("#mfR").fill("350")
   await page.locator("#mfGo").click()
@@ -889,18 +889,18 @@ test("memberships instructor side: USD price, live edit stays live, close to new
   await page.keyboard.press("Escape")
   await viewAs(page, "instructor")
   await go(page, "#instructor-earnings")
-  await expect(page.locator("#insSec")).toContainText("Membership · Creative Academy Inner Circle Plus · Hana Tesfaye")
-  await go(page, "#instructor-memberships")
+  await expect(page.locator("#insSec")).toContainText("Mentorship · Creative Academy Inner Circle Plus · Hana Tesfaye")
+  await go(page, "#instructor-mentorships")
   await page.locator("#mOpen").evaluate((b: HTMLInputElement) => { b.checked = false; b.dispatchEvent(new Event("change")) })
   await viewAs(page, "student")
   await go(page, "#member-1")
   await expect(page.locator("#memBox")).toContainText("Paid until")
 })
 
-test("instructor can edit a membership from the school page and the membership page", async ({ page }) => {
+test("instructor can edit a mentorship from the school page and the mentorship page", async ({ page }) => {
   await viewAs(page, "instructor")
   await go(page, "#school")
-  await page.locator('#stabs [data-t="membership"]').click()
+  await page.locator('#stabs [data-t="mentorship"]').click()
   await page.locator("[data-medit]").first().click()
   await page.locator("#mfR").fill("420")
   await page.locator("#mfGo").click()
@@ -913,9 +913,9 @@ test("instructor can edit a membership from the school page and the membership p
   await expect(page.locator("#memBox .mprice")).toContainText("ETB 250")
 })
 
-test("pen icon on the instructor's membership card opens the edit form", async ({ page }) => {
+test("pen icon on the instructor's mentorship card opens the edit form", async ({ page }) => {
   await viewAs(page, "instructor")
-  await go(page, "#instructor-memberships")
+  await go(page, "#instructor-mentorships")
   await page.locator(".mcw .mpen").first().click()
   await expect(page.locator("#mfR")).toBeVisible()
   await page.locator("#mfR").fill("320")
@@ -923,9 +923,9 @@ test("pen icon on the instructor's membership card opens the edit form", async (
   await expect(page.locator("#insSec .mcard").first()).toContainText("ETB 320")
 })
 
-test("admin memberships: counts, suspend and restore, refund, resource link removal, permissions", async ({ page }) => {
+test("admin mentorships: counts, suspend and restore, refund, resource link removal, permissions", async ({ page }) => {
   await viewAs(page, "instructor")
-  await go(page, "#instructor-memberships")
+  await go(page, "#instructor-mentorships")
   await page.locator("#mNew").click()
   await page.locator("#mfT").fill("Weekend Club")
   await page.locator("#mfS").fill("Weekend practice group.")
@@ -954,7 +954,7 @@ test("admin memberships: counts, suspend and restore, refund, resource link remo
   await expect(page.locator("[data-mrrx]")).toHaveCount(3)
   await viewAs(page, "student")
   await go(page, "#member-1")
-  await expect(page.locator("#memBox")).toContainText("This membership is not available")
+  await expect(page.locator("#memBox")).toContainText("This mentorship is not available")
   await viewAs(page, "admin")
   await go(page, "#admin-courses")
   await page.locator('[data-actab="mems"]').click()
@@ -966,4 +966,35 @@ test("admin memberships: counts, suspend and restore, refund, resource link remo
   await page.locator("#rsn").fill("Paid twice by mistake")
   await page.locator("#rsgo").click()
   await expect(page.locator("#admMain")).toContainText("Refunded")
+})
+
+test("mentorships on the home page: tab, categories, search, instructor picks a category", async ({ page }) => {
+  await go(page, "#home")
+  await page.locator('.tswitch [data-ty="Mentorships"]').click()
+  await expect(page.locator("#grid")).toContainText("Creative Academy Inner Circle")
+  await expect(page.locator("#grid .plabel").first()).toContainText("Mentorship")
+  await page.locator("#fCat .chip", { hasText: "Languages" }).click()
+  await expect(page.locator("#grid")).toContainText("Nothing matches")
+  await viewAs(page, "instructor")
+  await go(page, "#instructor-mentorships")
+  await page.locator("#mNew").click()
+  await page.locator("#mfT").fill("Amharic Speaking Club")
+  await page.locator("#mfS").fill("Practise speaking Amharic every week.")
+  await page.locator("#mfC").selectOption("Languages")
+  await page.locator("#mfP").fill("Weekly speaking call")
+  await page.locator("#mfR").fill("150")
+  await page.locator("#mfGo").click()
+  await viewAs(page, "admin")
+  await go(page, "#admin-approvals")
+  await page.locator("[data-mapr]").first().evaluate((b: HTMLElement) => b.click())
+  await viewAs(page, "student")
+  await go(page, "#home")
+  await page.locator('.tswitch [data-ty="Mentorships"]').click()
+  await page.locator("#fCat .chip", { hasText: "Languages" }).click()
+  await expect(page.locator("#grid")).toContainText("Amharic Speaking Club")
+  await page.locator('.tswitch [data-ty="Courses"]').click()
+  await page.locator("#q2").fill("Speaking Club")
+  await expect(page.locator("#count")).toContainText("1 mentorship matches")
+  await page.locator("#seeMen").click()
+  await expect(page.locator("#grid")).toContainText("Amharic Speaking Club")
 })
