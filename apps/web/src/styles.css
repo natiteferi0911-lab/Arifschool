@@ -1502,3 +1502,26 @@ input.sw:checked{background:var(--g)}input.sw:checked::after{left:21px}
 .prtbl table{width:100%}
 .prtbl th:not(:first-child),.prtbl td:not(:first-child){text-align:center;width:28%}
 @media(max-width:700px){.plans2,.prsave{grid-template-columns:minmax(0,1fr)}.plan2{padding:22px}}
+
+/* student: courses / memberships switch */
+.mysw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 16px}
+.mysw button{display:flex;gap:12px;align-items:center;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;cursor:pointer;font:inherit}
+.mysw button b{display:block;font-size:16px}
+.mysw button small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.mysw button.on{border:2px solid var(--g);background:color-mix(in srgb,var(--g) 8%,var(--card))}
+.mysi{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);font-size:16px}
+.mysw button.on .mysi{background:var(--g);color:#fff}
+.mygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.mycard{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.mycard.active{border-color:color-mix(in srgb,var(--g) 45%,var(--line))}
+.mycard.due{border-color:color-mix(in srgb,#f59e0b 55%,var(--line))}
+.mycard>.thumb{aspect-ratio:16/6;height:auto}
+.myin{padding:14px 16px 16px;display:grid;gap:12px}
+.myh{display:flex;gap:10px;align-items:center}
+.myh h3{margin:2px 0 0;font-size:17px}
+.mys{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.myn{display:flex;flex-wrap:wrap;gap:6px}
+.myn span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--soft)}
+.mya{display:flex;gap:8px;flex-wrap:wrap}
+.mya .btn{flex:1;justify-content:center}
+@media(max-width:600px){.mysw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.mysw button{padding:10px;gap:8px}.mysi{display:none}.mysw button b{font-size:14px}.mygrid{grid-template-columns:minmax(0,1fr)}}

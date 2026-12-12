@@ -762,6 +762,8 @@ test("memberships: create, approve, join by paying, members see posts, owner man
   await go(page, "#student-courses")
   await page.locator('[data-cf="Memberships"]').click()
   await expect(page.locator("#stuMain")).toContainText("Creative Academy Inner Circle")
+  await expect(page.locator("#stuMain .mycard")).toContainText("Paid until")
+  await expect(page.locator("#stuMain .chips")).toHaveCount(0)
   await viewAs(page, "instructor")
   await page.locator("#bellBtn").click()
   await expect(page.locator("#npop")).toContainText("New member")
