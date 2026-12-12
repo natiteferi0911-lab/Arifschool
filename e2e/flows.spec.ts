@@ -1202,3 +1202,11 @@ test("plans: Free instructors get one membership, Pro unlimited; profile menu li
   await expect(page.locator('#pmenu a:has-text("Earnings and withdrawals")')).toHaveAttribute("href", "#instructor-earnings")
   await expect(page.locator("#pmenu")).toContainText("My plan: Arif School Pro")
 })
+
+test("student My courses filters video courses", async ({ page }) => {
+  await viewAs(page, "student")
+  await go(page, "#student-courses")
+  await page.locator('#stuMain [data-cf="Video courses"]').click()
+  await expect(page.locator("#stuMain .cgrid .card").first()).toContainText("Video course")
+  await expect(page.locator("#stuMain .cgrid .card", { hasText: "Digital product" })).toHaveCount(0)
+})
