@@ -1349,3 +1349,10 @@ input.sw:checked{background:var(--g)}input.sw:checked::after{left:21px}
 [data-view="admin"] #admMain .scroll table{background:transparent}
 [data-view="admin"] #admMain .scroll:has(table) tr>:first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:1px 0 0 var(--line)}
 [data-view="admin"] #admMain .scroll:has(table) thead tr>:first-child{z-index:2}
+
+.banbox{display:grid;gap:4px;border-color:color-mix(in srgb,#ef4444 35%,var(--line));background:color-mix(in srgb,#ef4444 5%,var(--card));margin-bottom:12px}
+.rrep{margin-top:8px;padding:10px 12px;border-left:3px solid var(--g);background:var(--soft);border-radius:0 8px 8px 0}
+.rrep p{margin:4px 0 0}
+.sstb{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:grid;text-align:inherit}.sstb:hover b{color:var(--gd);text-decoration:underline}
+[data-view="instructor"] #insSec .box>.ev:first-child,#stuMain .nlist>.nrow:first-child{border-top:0}
+[data-view="instructor"] #insSec .ev .t{font-size:20px}
