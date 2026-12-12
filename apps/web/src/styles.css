@@ -1273,3 +1273,38 @@ input.sw:checked{background:var(--g)}input.sw:checked::after{left:21px}
 [data-view="instructor"] .wcur{border:0;background:none;padding:0}
 [data-view="instructor"] .wcur button.on{background:var(--gt);color:var(--gd);border:1px solid var(--gb);box-shadow:none;font-size:13px;padding:6px 12px;border-radius:99px;opacity:1}
 [data-view="instructor"] .err:empty{display:none}
+
+/* ===== Student design pass: same scale and calm colour as the instructor side ===== */
+[data-view="student"]{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--gt:color-mix(in srgb,var(--g) 10%,var(--card));--gb:color-mix(in srgb,var(--g) 30%,var(--line))}
+[data-view="student"] #stuMain{gap:var(--sp4)!important}
+[data-view="student"] #stuMain>*{margin-top:0!important;margin-bottom:0!important}
+[data-view="student"] .box,[data-view="student"] .ibox{padding:20px;border-radius:14px}
+[data-view="student"] .box h3,[data-view="student"] .secthd h3{font-family:inherit;font-weight:700;letter-spacing:0;font-size:17px;line-height:1.3;margin:0 0 var(--sp1)}
+[data-view="student"] .kpi{border-radius:14px;padding:16px;display:grid;gap:2px;align-content:start}
+[data-view="student"] .kpi.g{background:var(--gt);color:var(--ink);border-color:var(--gb)}
+[data-view="student"] .kpi.g .small{color:var(--gd)}
+[data-view="student"] #stuMain table th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:600;white-space:nowrap}
+[data-view="student"] #stuMain table td{vertical-align:middle}
+[data-view="student"] #stuMain td .btn.dang{color:var(--mut);border-color:var(--line);background:transparent}
+[data-view="student"] #stuMain td .btn.dang:hover{color:light-dark(#b91c1c,#fca5a5);border-color:color-mix(in srgb,#ef4444 45%,var(--line))}
+[data-view="student"] #stuMain .lv{align-items:center;gap:var(--sp3)}
+[data-view="student"] .swr .small{font-weight:400}
+[data-view="student"] .wcur{border:0;background:none;padding:0}
+[data-view="student"] .wcur button.on{background:var(--gt);color:var(--gd);border:1px solid var(--gb);box-shadow:none;font-size:13px;padding:6px 12px;border-radius:99px;opacity:1}
+[data-view="student"] .err:empty{display:none}
+/* course cards: equal height, buttons on one line at the bottom */
+[data-view="student"] .cgrid{align-items:stretch}
+[data-view="student"] .cgrid>.card{display:flex;flex-direction:column}
+[data-view="student"] .cgrid>.card>.in{display:flex;flex-direction:column;gap:6px;flex:1}
+[data-view="student"] .cgrid>.card>.in>:last-child{margin-top:auto;padding-top:var(--sp2)}
+[data-view="student"] .cgrid>.card>.in>a:not(.btn){font-size:13px;color:var(--mut);text-decoration:none}
+[data-view="student"] .cgrid>.card>.in>a:not(.btn):hover{color:var(--gd);text-decoration:underline}
+/* softer tags */
+[data-view="student"] .tag.dp{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+[data-view="student"] .cgrid>.card>.in{align-items:flex-start}
+[data-view="student"] .cgrid>.card>.in>*{max-width:100%}
+[data-view="student"] .cgrid>.card>.in>:is(.pfoot,.bar,.prog,div:has(>.bar)){align-self:stretch}
+[data-view="student"] .cgrid>.card>.in>:last-child{padding-top:0}
+[data-view="student"] .cgrid>.card>.in>:last-child:not(:first-child){margin-top:auto}
+[data-view="student"] .cgrid>.card>.in>.small+:last-child{margin-top:auto}
+[data-view="student"] input[type=checkbox],[data-view="student"] input[type=radio],[data-view="instructor"] input[type=checkbox],[data-view="instructor"] input[type=radio]{accent-color:var(--g)}
