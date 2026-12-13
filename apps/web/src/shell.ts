@@ -132,7 +132,7 @@ export const shell = `
   <span class="eyebrow">Blog</span>
   <h1>Tips for learning and teaching online</h1>
   <div class="bloggrid" id="blogGrid"></div>
-  <p class="note">Posts on this page are sample content.</p>
+  
 </div></section>
 
 <!-- CONTACT -->

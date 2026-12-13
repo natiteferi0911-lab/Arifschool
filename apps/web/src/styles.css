@@ -1525,3 +1525,12 @@ input.sw:checked{background:var(--g)}input.sw:checked::after{left:21px}
 .mya{display:flex;gap:8px;flex-wrap:wrap}
 .mya .btn{flex:1;justify-content:center}
 @media(max-width:600px){.mysw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.mysw button{padding:10px;gap:8px}.mysi{display:none}.mysw button b{font-size:14px}.mygrid{grid-template-columns:minmax(0,1fr)}}
+
+/* admin website pages */
+.sbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.sbc{display:grid;gap:10px;align-content:start}
+.sbc.off{opacity:.65}
+.sbh{display:flex;gap:10px;align-items:center}
+.sbh>div{flex:1;min-width:0}
+.sbi{width:44px;height:44px;flex:0 0 44px;border-radius:10px;display:grid;place-items:center;font-size:20px}
+.sform{display:grid;gap:12px;max-width:720px;margin-top:14px}
