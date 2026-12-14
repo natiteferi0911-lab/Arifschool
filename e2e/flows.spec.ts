@@ -70,7 +70,9 @@ test("forms mark required and optional fields", async ({ page }) => {
   await go(page, "#instructor-new")
   await page.locator("#insSec").getByText(/^Video course/).first().click()
   await expect(page.locator('label[for="b-t"] .rq')).toBeVisible()
-  await expect(page.locator('label[for="b-sub"] .opt')).toHaveText("(optional)")
+  await expect(page.locator("#b-sub")).toHaveCount(0)
+  await page.locator("#b-catp").selectOption("Digital skills")
+  await expect(page.locator("#b-cat option")).toContainText(["Video editing"])
 })
 
 test("titles refuse links", async ({ page }) => {
@@ -1270,8 +1272,7 @@ test("admin certificates: revoke tells the student; Pro subscriptions follow pla
   await expect(page.locator("#admSide")).not.toContainText("Certificates")
   await viewAs(page, "student")
   await go(page, "#student-courses")
-  await page.locator('[data-view="student"] .side a[href="#student-certificates"]').click()
-  await expect(page.locator("#stuMain h2").first()).toHaveText("Certificates")
+  await expect(page.locator('[data-view="student"] .side a[href="#student-certificates"]')).toHaveCount(0)
 })
 
 test("admin gives access by hand after a gateway failure; student gets the course", async ({ page }) => {

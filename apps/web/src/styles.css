@@ -1599,3 +1599,12 @@ details.ctp[open]>summary b::before{content:'▾ '}
 .cmcard .tag{justify-self:start}
 
 .susopt{display:grid;gap:8px}
+
+.lbt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lbt b{color:var(--g);font-size:14px;margin-right:auto}
+.plcs.plsm{gap:4px}.plsm .plc{font-size:11px;padding:1px 7px 1px 5px;gap:3px}.plsm .plc svg{width:12px;height:12px}
+.rqd{align-self:center;white-space:nowrap;padding:0 4px}
+.upl.hthumb{aspect-ratio:16/9;max-width:340px;place-content:center;text-align:center}
+.imgs.vert{grid-template-columns:repeat(auto-fill,minmax(150px,180px))}
+.vthumb{aspect-ratio:3/4;overflow:hidden;border-radius:10px}.vthumb .thumb{height:100%;aspect-ratio:auto}
+.upl.vthumb{place-content:center;text-align:center}
+.catsug{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:-4px}
