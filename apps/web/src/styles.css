@@ -1663,3 +1663,6 @@ label.btn input[type=file]{display:none}
 [data-theme=dark] .shb.sx{background:#fff;color:#0a0a0a;border-color:#fff}
 .certbig{margin:12px 0;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}.certbig svg{display:block;width:100%;height:auto}
 .mbox:has(.certbig){max-width:min(980px,96vw);width:min(980px,96vw)}
+.certlock .certwrap{filter:blur(4px);opacity:.45;user-select:none;pointer-events:none}
+.lockov{background:color-mix(in srgb,var(--card) 35%,transparent)}
+.box.cert .certlock{width:100%}
