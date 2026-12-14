@@ -1626,3 +1626,5 @@ details.ctp[open]>summary b::before{content:'▾ '}
 .flrow input.lnkin,.lbox input[type=url]{background:color-mix(in srgb,var(--g) 7%,var(--card));border-color:color-mix(in srgb,var(--g) 45%,var(--line))}
 .flrow input.lnkin:focus,.lbox input[type=url]:focus{border-color:var(--g);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 30%,transparent);outline:0}
 label.btn input[type=file]{display:none}
+
+.flrow>span.rqd{grid-column:auto;margin:0}
