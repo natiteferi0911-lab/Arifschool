@@ -1679,3 +1679,4 @@ label.btn input[type=file]{display:none}
 body.lsopen{overflow:hidden}
 @keyframes lsin{from{transform:translateX(-100%)}to{transform:none}}
 }
+@media(max-width:900px){#lside.drw .lsx{position:absolute;top:14px;right:12px;margin:0}#lside.drw>summary{padding-right:58px}}
