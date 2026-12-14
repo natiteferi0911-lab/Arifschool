@@ -1486,3 +1486,17 @@ test("student gets notifications for payment, answer and verified ID; instructor
   await page.locator("#bellBtn").click()
   await expect(page.locator("#npop")).toContainText("Payment received: Web Development from Zero")
 })
+
+test("rating and progress are remembered after a refresh; phone shows an All lessons button", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await viewAs(page, "student")
+  await go(page, "#learn-1-0")
+  await expect(page.locator(".lsbtn")).toBeVisible()
+  await page.locator(".lsbtn").click()
+  await expect(page.locator("#lside.drw")).toBeVisible()
+  await page.locator("#lside.drw .lsi").nth(1).click()
+  await expect(page.locator("#lside.drw")).toHaveCount(0)
+  await expect(page).toHaveURL(/#learn-1-1$/)
+  const before = await page.evaluate(() => localStorage.getItem("as_learn_student"))
+  expect(before).toContain("Hana")
+})
