@@ -1536,3 +1536,8 @@ input.sw:checked{background:var(--g)}input.sw:checked::after{left:21px}
 .sform{display:grid;gap:12px;max-width:720px;margin-top:14px}
 
 .certc.rev{background:var(--soft);border-style:dashed;opacity:.85}
+
+/* type scale polish */
+h3{font-size:17px}
+.wmi{font-size:10.5px}
+.sbadge{font-size:11.5px}
