@@ -1565,3 +1565,23 @@ h3{font-size:17px}
 .g1{display:grid;gap:16px;margin-top:16px}
 .btn.rej{border:1.5px solid #dc2626;color:#b91c1c;background:var(--card)}
 .btn.rej:hover{background:#fef2f2;border-color:#b91c1c}
+
+/* admin: live totals, community cards, giveaway, categories */
+.livec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.ldot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#16a34a;margin-right:6px;vertical-align:middle;animation:ldp 1.6s ease-in-out infinite}
+@keyframes ldp{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.ldot{animation:none}}
+.cmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.cmcard{display:grid;gap:6px;text-align:left;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;font:inherit;cursor:pointer}
+.cmcard:hover{border-color:var(--g)}
+.cmcard .st{justify-self:start}
+.gvga{border:1px solid var(--line);border-radius:12px;padding:10px 12px;align-items:flex-start}
+.gvpay.off{opacity:.4}
+.anthumb{width:56px;height:40px;object-fit:cover;border-radius:6px;float:left;margin-right:10px}
+details.ctp>summary{list-style:none;cursor:pointer}
+details.ctp>summary::-webkit-details-marker{display:none}
+details.ctp>summary b::before{content:'▸ ';color:var(--mut)}
+details.ctp[open]>summary b::before{content:'▾ '}
+.arevs{display:grid;gap:10px;margin:12px 0}
+
+.tos2{margin:4px 0 0}
