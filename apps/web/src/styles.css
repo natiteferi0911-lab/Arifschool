@@ -1585,3 +1585,6 @@ details.ctp[open]>summary b::before{content:'▾ '}
 .arevs{display:grid;gap:10px;margin:12px 0}
 
 .tos2{margin:4px 0 0}
+
+.uside{display:grid;gap:6px;margin:8px 0 12px}
+.tag.both{background:#ecfdf5;color:#065f46}
