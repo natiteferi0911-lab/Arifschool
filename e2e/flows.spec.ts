@@ -71,8 +71,11 @@ test("forms mark required and optional fields", async ({ page }) => {
   await page.locator("#insSec").getByText(/^Video course/).first().click()
   await expect(page.locator('label[for="b-t"] .rq')).toBeVisible()
   await expect(page.locator("#b-sub")).toHaveCount(0)
-  await page.locator("#b-catp").selectOption("Digital skills")
-  await expect(page.locator("#b-cat option")).toContainText(["Video editing"])
+  await page.locator("#b-catb").click()
+  await page.locator('[data-catx="Digital skills"]').click()
+  await page.locator('[data-catc="Video editing"]').click()
+  await expect(page.locator("#b-catb")).toContainText("Video editing")
+  await expect(page.locator("#b-lang option")).toHaveCount(9)
 })
 
 test("titles refuse links", async ({ page }) => {
@@ -202,6 +205,7 @@ test("categories: instructor suggests, admin approves, students filter", async (
   await viewAs(page, "instructor")
   await go(page, "#instructor-new")
   await page.getByRole("button", { name: /^Video course/ }).click()
+  await page.locator("#b-catb").click()
   await page.locator("#b-sug").click()
   await page.locator("#sgN").fill("Agribusiness")
   await page.locator("#sgGo").click()
