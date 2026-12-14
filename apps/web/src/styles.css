@@ -1597,3 +1597,5 @@ details.ctp[open]>summary b::before{content:'▾ '}
 .schhd .av{width:44px;height:44px;font-size:16px}
 .schhd .schthumb{width:72px;height:44px;border-radius:8px;overflow:hidden;flex:none}
 .cmcard .tag{justify-self:start}
+
+.susopt{display:grid;gap:8px}
