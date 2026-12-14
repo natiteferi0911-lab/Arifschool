@@ -1556,3 +1556,12 @@ h3{font-size:17px}
 .crch legend{font-weight:700;padding:0 4px}
 .ctrep{margin-top:8px;background:var(--soft)}
 .bnrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:10px;margin-top:6px;border-top:1px solid var(--line)}
+
+/* admin: month and year pickers, chosen group, send back */
+.ymsel{display:flex;gap:8px;flex-wrap:wrap}
+.ymsel select{width:auto;min-width:130px}
+.hb.hboff{opacity:.38}
+.hb.hbon b,.hb.hbon span:first-child{font-weight:800}
+.g1{display:grid;gap:16px;margin-top:16px}
+.btn.rej{border:1.5px solid #dc2626;color:#b91c1c;background:var(--card)}
+.btn.rej:hover{background:#fef2f2;border-color:#b91c1c}
