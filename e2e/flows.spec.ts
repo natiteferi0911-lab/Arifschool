@@ -1334,7 +1334,7 @@ test("admin: live totals, finance affiliate filter, giveaway, badge, communities
   await viewAs(page, "admin")
   await go(page, "#admin-overview")
   await expect(page.locator("#lvU")).not.toBeEmpty()
-  await expect(page.locator("#lvT")).not.toBeEmpty()
+  await expect(page.locator("#lvT")).toContainText("ETB")
   await go(page, "#admin-finance")
   await page.locator('[data-afk="Affiliate"]').click()
   await expect(page.locator("#admMain")).toContainText("Pro plan payments")
