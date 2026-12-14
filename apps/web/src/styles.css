@@ -1680,3 +1680,7 @@ body.lsopen{overflow:hidden}
 @keyframes lsin{from{transform:translateX(-100%)}to{transform:none}}
 }
 @media(max-width:900px){#lside.drw .lsx{position:absolute;top:14px;right:12px;margin:0}#lside.drw>summary{padding-right:58px}}
+@media(max-width:900px){
+.lsbtn{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;margin:0;border-radius:10px;flex:none;color:var(--ink)}
+.lht:has(.lsbtn){display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}.lht:has(.lsbtn)>h1{flex:1;min-width:0}.lht:has(.lsbtn)>.lprog{flex-basis:100%}
+}
