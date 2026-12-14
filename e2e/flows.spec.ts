@@ -33,7 +33,8 @@ test("instructor withdraws with password and SMS code; it is automatic and admin
   await expect(page.locator(".wcard").first()).toContainText("6,400")
 
   await viewAs(page, "admin")
-  await go(page, "#admin-withdrawals")
+  await go(page, "#admin-finance")
+  await page.locator('[data-aftab="wd"]').click()
   const row = page.locator("#admMain tr", { hasText: "Telebirr 2519•••344" })
   await expect(row).toContainText("Successful")
   await row.locator("[data-wv]").click()
