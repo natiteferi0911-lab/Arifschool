@@ -1500,3 +1500,14 @@ test("rating and progress are remembered after a refresh; phone shows an All les
   const before = await page.evaluate(() => localStorage.getItem("as_learn_student"))
   expect(before).toContain("Hana")
 })
+
+test("password boxes have an eye button to show the password", async ({ page }) => {
+  await page.locator("header button", { hasText: "Log in" }).first().click()
+  await expect(page.locator("#lp")).toBeVisible()
+  const eye = page.locator("#lp + .pweye")
+  await expect(eye).toBeVisible()
+  await eye.click()
+  await expect(page.locator("#lp")).toHaveAttribute("type", "text")
+  await eye.click()
+  await expect(page.locator("#lp")).toHaveAttribute("type", "password")
+})

@@ -1684,3 +1684,6 @@ body.lsopen{overflow:hidden}
 .lsbtn{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;margin:0;border-radius:10px;flex:none;color:var(--ink)}
 .lht:has(.lsbtn){display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}.lht:has(.lsbtn)>h1{flex:1;min-width:0}.lht:has(.lsbtn)>.lprog{flex-basis:100%}
 }
+.pwwrap{position:relative;display:block}.pwwrap>input{width:100%;padding-right:46px}
+.pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border:0;background:none;color:var(--mut);cursor:pointer;border-radius:8px}
+.pweye:hover,.pweye:focus-visible{color:var(--ink);background:var(--gs)}
