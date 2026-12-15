@@ -1623,3 +1623,11 @@ test("trying to inspect shows the sorry page; admin is not blocked", async ({ pa
   await page.keyboard.press("F12")
   await expect(page.locator('[data-view="sorry"]')).toBeHidden()
 })
+
+test("digital product cards use the same wide picture as courses", async ({ page }) => {
+  for (const [tab, card] of [["Courses", ".dcard:not(.pcv)"], ["Products", ".dcard.pcv"]]) {
+    await page.locator(`.tswitch [data-ty="${tab}"]`).click()
+    const box = await page.locator(`${card} > .thumb`).first().boundingBox()
+    expect(box!.width / box!.height).toBeCloseTo(16 / 9, 1)
+  }
+})
