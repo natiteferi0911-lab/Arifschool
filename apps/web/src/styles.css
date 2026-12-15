@@ -1699,3 +1699,15 @@ body.lsopen{overflow:hidden}
 .incbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.incbar i{display:block;height:100%;background:var(--g);border-radius:4px}
 .incbt{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:560px){.kpis.ak.inck{grid-template-columns:1fr 1fr}.inck .kpi{padding:12px}.inck .kpi b{font-size:18px}}
+
+/* learn without internet, name on the video, sorry page */
+.offc{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.offc>i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--mut);flex:none}.offc.ok>i{background:var(--gs);color:var(--gd)}.offc>span:not(.offb){flex:1;min-width:11em}
+.offb{display:flex;gap:8px;flex-wrap:wrap}
+.offx{justify-items:center;text-align:center;padding:40px 20px;display:grid;gap:10px}.offx>i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--soft);color:var(--mut)}.offx>i svg{width:26px;height:26px}
+.offbar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:9px 16px;background:light-dark(#1f2937,#374151);color:#fff;font-size:14px;text-align:center}.offbar a{color:#fff;font-weight:600;text-decoration:underline}
+.offl{display:grid;gap:10px;margin-bottom:16px}.offh,.offr{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.offr{border-top:1px solid var(--line);padding-top:10px}.offr>span:first-child{flex:1;min-width:10em}
+.lwm{position:absolute;z-index:3;pointer-events:none;user-select:none;color:#fff;opacity:.32;font-size:clamp(11px,1.6vw,15px);font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.7);white-space:nowrap;left:5%;top:8%;animation:lwm 48s steps(1,end) infinite}
+@keyframes lwm{0%{left:5%;top:8%}25%{left:58%;top:22%}50%{left:12%;top:62%}75%{left:55%;top:70%}}
+.sorry{min-height:60vh;display:grid;justify-items:center;align-content:center;gap:14px;text-align:center}.sorry p{margin:0;max-width:34em}.scode{font:800 clamp(64px,14vw,120px)/1 "Plus Jakarta Sans",Inter,sans-serif;color:var(--g)}
+.sorry .btn.big{width:auto;padding-inline:28px;margin-top:6px}
