@@ -1610,6 +1610,11 @@ test("student downloads a lesson and opens it without internet; other lessons as
 test("trying to inspect shows the sorry page; admin is not blocked", async ({ page }) => {
   await viewAs(page, "student")
   await go(page, "#learn-1-0")
+  await expect(page.locator(".lwm")).toBeVisible()
+  await page.locator(".linf h2").click({ button: "right" })
+  await expect(page.locator("body")).toContainText("Right-click is turned off")
+  await page.waitForTimeout(3000)
+  await expect(page.locator('[data-view="sorry"]')).toBeHidden()
   await page.keyboard.press("F12")
   await expect(page.locator('[data-view="sorry"]')).toContainText("Sorry, this is not allowed")
   await page.locator('[data-view="sorry"] a').click()
