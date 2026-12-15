@@ -1687,3 +1687,15 @@ body.lsopen{overflow:hidden}
 .pwwrap{position:relative;display:block}.pwwrap>input{width:100%;padding-right:46px}
 .pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border:0;background:none;color:var(--mut);cursor:pointer;border-radius:8px}
 .pweye:hover,.pweye:focus-visible{color:var(--ink);background:var(--gs)}
+
+/* income report and withdrawal freeze */
+.inchd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}.inchd>div:first-child{flex:1;min-width:15em}
+.incsc{display:flex;align-items:center;gap:20px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}.incsc>div{flex:1}
+.incring{width:112px;height:112px;flex:none;font-family:"Plus Jakarta Sans",Inter,sans-serif}.inclv{margin-top:4px}
+.incwhy{display:grid;margin-top:8px}.incwhy>div{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(80px,1fr) 4.5em;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.incwhy>div>b{text-align:right}
+.wid.frz{background:light-dark(#fee2e2,#3b1414);color:light-dark(#7f1d1d,#fecaca)}.frl{margin:0;padding-left:20px;display:grid;gap:6px}
+#wgo:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:560px){.incsc{align-items:flex-start;gap:14px;padding:14px}.incring{width:84px;height:84px}.incwhy>div{grid-template-columns:minmax(0,1fr) 4.5em}.incwhy .incbar{grid-column:1/-1;grid-row:2}}
+.incbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.incbar i{display:block;height:100%;background:var(--g);border-radius:4px}
+.incbt{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:560px){.kpis.ak.inck{grid-template-columns:1fr 1fr}.inck .kpi{padding:12px}.inck .kpi b{font-size:18px}}
