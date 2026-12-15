@@ -1511,3 +1511,10 @@ test("password boxes have an eye button to show the password", async ({ page }) 
   await eye.click()
   await expect(page.locator("#lp")).toHaveAttribute("type", "password")
 })
+
+test("each sign-up password box has exactly one eye button", async ({ page }) => {
+  await go(page, "#join")
+  for (const id of ["pw", "pw2"]) {
+    await expect(page.locator(`label[for="${id}"] ~ * .pweye`)).toHaveCount(1)
+  }
+})
